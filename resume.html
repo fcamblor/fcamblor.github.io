@@ -605,6 +605,11 @@ html { scrollbar-color: var(--rule-strong) transparent; }
 .pop-when { margin-top: 3px; color: var(--paper); }
 .pop-dur { margin-left: 8px; color: color-mix(in srgb, var(--paper) 60%, transparent); }
 .lead { max-width: none; }
+/* Skills grid: let columns shrink instead of overflowing the page */
+.skill-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.skill-row { grid-template-columns: 150px minmax(0, 1fr); }
+.skill-row dd { overflow-wrap: anywhere; }
+.content { min-width: 0; }
 </style>
   <style media="print">@page { size: A4; margin: 13mm 14mm 15mm; }
 
@@ -766,6 +771,59 @@ a { text-decoration: none; }
 :root { --gantt-dur-w: 11mm; --gantt-label-w: 46mm; }
 .gantt-dur { font-size: 6.6pt; padding-right: 2.5mm; }
 .gantt-pop { display: none !important; }
+.web-link { margin-top: 2mm; font-size: 8pt; color: var(--muted); }
+.web-link a { color: var(--accent-ink); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+/* Keep the timeline on page 1 of the full PDF */
+.is-full .gantt-row { height: 3.4mm; }
+.is-full .gantt-bar { top: 1mm; }
+.is-full .glance { padding-top: 4mm; }
+.is-full .lead { font-size: 11pt; margin-top: 1.5mm; }
+.is-full .masthead { padding-bottom: 4mm; }
+.is-full .rail-inner { padding: 3mm 0; }
+.skill-grid { grid-template-columns: minmax(0, 1fr); }
+.is-condensed .skill-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.skill-row { grid-template-columns: 44mm minmax(0, 1fr); }
+.is-condensed .skill-row { grid-template-columns: 30mm minmax(0, 1fr); }
+.is-condensed .skill-grid { grid-template-columns: minmax(0, 1fr); }
+.is-condensed .skill-row { grid-template-columns: 44mm minmax(0, 1fr); padding: .8mm 0; }
+.skill-row dd { overflow-wrap: normal; }
+.is-condensed .lead { font-size: 11pt; margin-top: 1.5mm; }
+.is-condensed .entry { break-inside: auto; }
+.is-condensed .entry-title, .is-condensed .entry-meta { break-after: avoid; }
+.is-condensed .intent-list .sub li { font-size: var(--fs-small); }
+.is-condensed { --fs-body: 8.4pt; --fs-small: 7.6pt; --lh: 1.36; }
+.is-condensed #skills { break-inside: auto; }
+.is-condensed .skill-level + .skill-level { margin-top: 1.5mm; }
+.is-condensed .skill-row { padding: .5mm 0; }
+.is-condensed .skill-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 6mm; }
+.is-condensed .skill-row { grid-template-columns: 27mm minmax(0, 1fr); column-gap: 2.5mm; }
+.is-condensed .skill-grid { grid-template-columns: minmax(0, 1fr); }
+.is-condensed .skill-row { grid-template-columns: 44mm minmax(0, 1fr); column-gap: 4mm; }
+.is-condensed .entry-links { display: none; }
+.is-condensed .content > section { padding-top: 3.5mm; }
+.is-condensed .entry { padding: 1.8mm 0 2mm; }
+.is-condensed .entry-when { top: 2mm; }
+.is-condensed .section-title { margin-bottom: 2mm; font-size: 13pt; }
+.is-condensed .highlights { margin-top: 1mm; gap: .4mm; }
+.is-condensed .tags { margin-top: 1mm; }
+/* Avoid orphan tag rows / highlights at page breaks */
+.tags, .more, .highlights { break-before: avoid; }
+.tags { break-inside: avoid; }
+.is-condensed .entry { break-inside: avoid; }
+/* Condensed: Employment and Community side by side */
+.is-condensed .duo { display: grid; grid-template-columns: 1fr 1fr; column-gap: 7mm; break-inside: avoid; }
+.is-condensed .duo .entry-title, .is-condensed .duo .entry-meta { padding-right: 0; }
+.is-condensed .duo .entry-when { position: static; text-align: left; margin-top: .3mm; }
+/* Keywords sit right under the role line in print: no orphan tag row after a page break */
+.entry-body { display: flex; flex-direction: column; }
+.entry-body > .tags { order: -1; margin-top: 1.2mm; }
+.entry-body > .entry-title { order: -3; }
+.entry-body > .entry-meta { order: -2; }
+/* Employment and Community side by side in both PDFs */
+.duo { display: grid; grid-template-columns: 1fr 1fr; column-gap: 7mm; }
+.duo .entry-title, .duo .entry-meta { padding-right: 0; }
+.duo .entry-when { position: static; text-align: left; margin-top: .3mm; }
+.is-full .skill-row { padding: .6mm 0; } .is-full .pub { padding: 1mm 0; }
 </style>
 </head>
 <body class="is-screen">
@@ -777,6 +835,7 @@ a { text-decoration: none; }
       <h1 class="name">Frédéric Camblor</h1>
       <p class="label">Senior Fullstack AI Engineer on Web&#x2F;Mobile apps</p>
       <p class="lead"><strong>Full-stack AI engineer delivering high-impact web &amp; mobile apps with strong product &amp; UX focus</strong></p>
+      
     </div>
   </header>
 
@@ -1308,6 +1367,7 @@ a { text-decoration: none; }
       </article>
     </section>
 
+    <div class="duo">
     <section class="block" id="employment">
       <h2 class="section-title">Employment</h2>
       <article class="entry" id="work-devxweb-sasu">
@@ -1366,6 +1426,59 @@ a { text-decoration: none; }
         </div>
       </article>
     </section>
+
+    <section class="block" id="community">
+      <h2 class="section-title">Community</h2>
+      <article class="entry" id="community-devoxx-france">
+        <div class="entry-when">
+          <span class="when-range num">Dec 2019 – Present</span>
+          <span class="when-dur num">7 yrs</span>
+        </div>
+        <div class="entry-body">
+          <h3 class="entry-title">Devoxx France</h3>
+          <p class="entry-meta">Member of the Devoxx France talks selection committee</p>
+          <p class="entry-lead">Reviewed 1000+ talk proposals annually for Devoxx France, contributing to community engagement, technical discussions, and incremental UX improvements of the CFP tool.</p>
+          <ul class="highlights"><li><strong>Reviewed over 1000 talk proposals</strong> each year, ensuring high-quality content selection</li><li><strong>Engaged with the French and international developer community</strong> on current technical challenges</li><li>Provided feedback and <strong>improvements to the CFP platform</strong> to enhance user experience</li></ul>
+          <details class="more">
+            <summary><span class="more-open">2 more details</span><span class="more-close">Hide details</span></summary>
+            <div class="more-body">
+              <ul class="highlights"><li>Actively participated in knowledge sharing and trend spotting within the community</li><li>Contributed to the continuous evolution of conference content and submission processes</li></ul>
+            </div>
+          </details>
+        </div>
+      </article>
+      <article class="entry" id="community-bdx-i-o-association">
+        <div class="entry-when">
+          <span class="when-range num">Nov 2013 – Dec 2016</span>
+          <span class="when-dur num">3 yrs</span>
+        </div>
+        <div class="entry-body">
+          <h3 class="entry-title">BDX I&#x2F;O Association</h3>
+          <p class="entry-meta">Co-creator of the BDX I&#x2F;O conference for developers in Bordeaux</p>
+          <p class="entry-lead">Led volunteer team to organize and scale a successful tech conference in Bordeaux, managing logistics, budget, marketing, and attendee experience from 256 to 800+ attendees</p>
+          <ul class="highlights"><li>Created and <strong>led a team of 7 volunteers</strong> to organize a 256-attendee tech conference in Bordeaux</li><li><strong>Raised a €15k budget</strong> from local tech companies and managed venue logistics at ENSEIRB amphitheaters</li><li>Achieved a <strong>sold-out first edition</strong> and <strong>scaled the event to 512 attendees</strong> in subsequent years</li></ul>
+          <details class="more">
+            <summary><span class="more-open">2 more details</span><span class="more-close">Hide details</span></summary>
+            <div class="more-body">
+              <ul class="highlights"><li>Facilitated video recording, livestreaming, ticketing, spatial organization, and attendee catering</li><li>Built <strong>long-term engagement</strong> with attendees and corporate partners, enabling growth to 800+ attendees at the Bordeaux Convention Center</li></ul>
+            </div>
+          </details>
+        </div>
+      </article>
+      <article class="entry" id="community-bordeaux-jug">
+        <div class="entry-when">
+          <span class="when-range num">Jan 2012 – Dec 2014</span>
+          <span class="when-dur num">3 yrs</span>
+        </div>
+        <div class="entry-body">
+          <h3 class="entry-title">Bordeaux JUG</h3>
+          <p class="entry-meta">Bordeaux Java User Group leader</p>
+          <p class="entry-lead">Led the Bordeaux Java User Group.</p>
+          
+        </div>
+      </article>
+    </section>
+    </div>
 
     <section class="block" id="talks">
       <h2 class="section-title">Talks &amp; writing</h2>
@@ -1469,57 +1582,6 @@ a { text-decoration: none; }
       </div>
     </section>
 
-    <section class="block" id="community">
-      <h2 class="section-title">Community</h2>
-      <article class="entry" id="community-devoxx-france">
-        <div class="entry-when">
-          <span class="when-range num">Dec 2019 – Present</span>
-          <span class="when-dur num">7 yrs</span>
-        </div>
-        <div class="entry-body">
-          <h3 class="entry-title">Devoxx France</h3>
-          <p class="entry-meta">Member of the Devoxx France talks selection committee</p>
-          <p class="entry-lead">Reviewed 1000+ talk proposals annually for Devoxx France, contributing to community engagement, technical discussions, and incremental UX improvements of the CFP tool.</p>
-          <ul class="highlights"><li><strong>Reviewed over 1000 talk proposals</strong> each year, ensuring high-quality content selection</li><li><strong>Engaged with the French and international developer community</strong> on current technical challenges</li><li>Provided feedback and <strong>improvements to the CFP platform</strong> to enhance user experience</li></ul>
-          <details class="more">
-            <summary><span class="more-open">2 more details</span><span class="more-close">Hide details</span></summary>
-            <div class="more-body">
-              <ul class="highlights"><li>Actively participated in knowledge sharing and trend spotting within the community</li><li>Contributed to the continuous evolution of conference content and submission processes</li></ul>
-            </div>
-          </details>
-        </div>
-      </article>
-      <article class="entry" id="community-bdx-i-o-association">
-        <div class="entry-when">
-          <span class="when-range num">Nov 2013 – Dec 2016</span>
-          <span class="when-dur num">3 yrs</span>
-        </div>
-        <div class="entry-body">
-          <h3 class="entry-title">BDX I&#x2F;O Association</h3>
-          <p class="entry-meta">Co-creator of the BDX I&#x2F;O conference for developers in Bordeaux</p>
-          <p class="entry-lead">Led volunteer team to organize and scale a successful tech conference in Bordeaux, managing logistics, budget, marketing, and attendee experience from 256 to 800+ attendees</p>
-          <ul class="highlights"><li>Created and <strong>led a team of 7 volunteers</strong> to organize a 256-attendee tech conference in Bordeaux</li><li><strong>Raised a €15k budget</strong> from local tech companies and managed venue logistics at ENSEIRB amphitheaters</li><li>Achieved a <strong>sold-out first edition</strong> and <strong>scaled the event to 512 attendees</strong> in subsequent years</li></ul>
-          <details class="more">
-            <summary><span class="more-open">2 more details</span><span class="more-close">Hide details</span></summary>
-            <div class="more-body">
-              <ul class="highlights"><li>Facilitated video recording, livestreaming, ticketing, spatial organization, and attendee catering</li><li>Built <strong>long-term engagement</strong> with attendees and corporate partners, enabling growth to 800+ attendees at the Bordeaux Convention Center</li></ul>
-            </div>
-          </details>
-        </div>
-      </article>
-      <article class="entry" id="community-bordeaux-jug">
-        <div class="entry-when">
-          <span class="when-range num">Jan 2012 – Dec 2014</span>
-          <span class="when-dur num">3 yrs</span>
-        </div>
-        <div class="entry-body">
-          <h3 class="entry-title">Bordeaux JUG</h3>
-          <p class="entry-meta">Bordeaux Java User Group leader</p>
-          <p class="entry-lead">Led the Bordeaux Java User Group.</p>
-          
-        </div>
-      </article>
-    </section>
 
   </main>
 </div>
