@@ -773,9 +773,11 @@ a { text-decoration: none; }
 .web-link { margin-top: 2mm; font-size: 8pt; color: var(--muted); }
 .web-link a { color: var(--accent-ink); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
 /* Keep the timeline on page 1 of the full PDF */
-.is-full .gantt-row { height: 3.4mm; }
-.is-full .gantt-bar { top: 1mm; }
-.is-full .glance { padding-top: 4mm; }
+.is-full .gantt-row { height: 2.95mm; }
+.is-full .gantt-bar { top: .78mm; }
+.is-full .glance { padding-top: 2.5mm; }
+.is-full .gantt { padding-top: 3.5mm; }
+.is-full .gantt-group + .gantt-group { margin-top: 1mm; }
 .is-full .lead { font-size: 11pt; margin-top: 1.5mm; }
 .is-full .masthead { padding-bottom: 4mm; }
 .is-full .rail-inner { padding: 3mm 0; }
@@ -858,7 +860,7 @@ a { text-decoration: none; }
       <h1 class="name">Frédéric Camblor</h1>
       <p class="label">Software Engineer &amp; Technical Leader · AI, DevEx &amp; Product Engineering</p>
       
-      <p class="lead"><strong>20 years building and leading web &amp; mobile products, from code to architecture, teams and organizations.</strong> Now applying that experience to make engineering organizations effective with AI agents.</p>
+      <p class="lead"><strong>20 years building and leading web &amp; mobile products, close to business stakeholders.</strong> Now making engineering teams effective with AI agents, and shipping AI-built tools people actually use.</p>
       
     </div>
   </header>
@@ -934,7 +936,7 @@ a { text-decoration: none; }
       <div class="intent-col">
         <h2 class="section-title">Looking for</h2>
         <ul class="intent-list">
-          <li><strong>Staff-level engineering role</strong> in a <strong>product company</strong>, with cross-team technical scope</li><li>Strong <strong>AI focus</strong>: AI DevEx and/or AI product engineering</li><li>Environment where <strong>initiative quickly produces measurable on-the-ground impact</strong></li>
+          <li><strong>Lead or Staff-level engineering role</strong> in a <strong>product company</strong>, with cross-team technical scope</li><li>Strong <strong>AI focus</strong>: applied AI, agentic systems and AI-driven transformation</li><li>Environment where <strong>initiative quickly produces measurable on-the-ground impact</strong></li>
         </ul>
       </div>
       <div class="intent-col">
@@ -946,11 +948,14 @@ a { text-decoration: none; }
           <li><strong>Influence without authority</strong>: led 4SH&#39;s <strong>~50-dev</strong> community, <strong>DevoxxFR</strong> CFP committee since 2019
             
           </li>
+          <li><strong>Fast shipping</strong>: AI-built tools in daily use, <strong>10 min to 1 day</strong> from idea to use
+            
+          </li>
           <li><strong>Large-scale delivery</strong>: <strong>BDX I/O</strong> co-founder, ViteMaDose (<strong>1.2M daily users</strong>), Voxxrin SaaS, <strong>10-year</strong> CHEP product
             
           </li>
           <li><strong>Expertise areas</strong>
-            <ul class="sub"><li><strong>Fully agentic since Sep. 2025</strong>: no hand-written code since then</li><li><strong>Agentic engineering</strong>: workflows, AI harness, context engineering, AI code reviews, assistant benchmarking, MCP, RAG</li><li><strong>Fullstack TS</strong>: JS/TS trainings, Angular/React/Vue3, production mobile apps (iOS &amp; Android), NestJS</li><li><strong>Strong JVM</strong> background: former JUG Leader</li></ul>
+            <ul class="sub"><li><strong>Fully agentic since Sep. 2025</strong>: no hand-written code, no compromise on architecture and quality</li><li><strong>Agentic engineering</strong>: workflows, AI harness, context engineering, AI code reviews, assistant benchmarking, MCP, RAG</li><li><strong>Fullstack TS</strong>: JS/TS trainings, Angular/React/Vue3, production mobile apps (iOS &amp; Android), NestJS</li><li><strong>Strong JVM</strong> background: former JUG Leader</li></ul>
           </li>
         </ul>
       </div>
@@ -964,7 +969,7 @@ a { text-decoration: none; }
         </div>
         <div class="gantt-group">
           <div class="gantt-group-label">Employment</div>
-          <a class="gantt-row kind-work type-self-employed" href="#work-devxweb-sasu" role="listitem" aria-label="DevXWeb (SASU), Dec 2023 – Present, 3 yrs">
+          <a class="gantt-row kind-work type-self-employed" href="#work-devxweb-sasu" role="listitem" aria-label="DevXWeb (SASU), Dec 2023 - Present, 3 yrs">
             <span class="gantt-label">DevXWeb (SASU)</span>
             <span class="gantt-dur num">3 yrs</span>
             <span class="gantt-track">
@@ -973,11 +978,11 @@ a { text-decoration: none; }
                 <span class="pop-type"><span class="swatch type-self-employed"></span>Self-employed</span>
                 <span class="pop-title">DevXWeb (SASU)</span>
                 <span class="pop-role">Founder &amp; Entrepreneur</span>
-                <span class="pop-when num">Dec 2023 – Present<span class="pop-dur">3 yrs</span></span>
+                <span class="pop-when num">Dec 2023 - Present<span class="pop-dur">3 yrs</span></span>
               </span>
             </span>
           </a>
-          <a class="gantt-row kind-work type-employee" href="#work-4sh" role="listitem" aria-label="4SH, Jul 2011 – Present, 15.5 yrs">
+          <a class="gantt-row kind-work type-employee" href="#work-4sh" role="listitem" aria-label="4SH, Jul 2011 - Present, 15.5 yrs">
             <span class="gantt-label">4SH</span>
             <span class="gantt-dur num">15.5 yrs</span>
             <span class="gantt-track">
@@ -986,11 +991,11 @@ a { text-decoration: none; }
                 <span class="pop-type"><span class="swatch type-employee"></span>Employee</span>
                 <span class="pop-title">4SH</span>
                 <span class="pop-role">Senior Software Engineer</span>
-                <span class="pop-when num">Jul 2011 – Present<span class="pop-dur">15.5 yrs</span></span>
+                <span class="pop-when num">Jul 2011 - Present<span class="pop-dur">15.5 yrs</span></span>
               </span>
             </span>
           </a>
-          <a class="gantt-row kind-work type-employee" href="#work-sqli" role="listitem" aria-label="SQLI, Oct 2006 – Jul 2011, 5 yrs">
+          <a class="gantt-row kind-work type-employee" href="#work-sqli" role="listitem" aria-label="SQLI, Oct 2006 - Jul 2011, 5 yrs">
             <span class="gantt-label">SQLI</span>
             <span class="gantt-dur num">5 yrs</span>
             <span class="gantt-track">
@@ -999,14 +1004,14 @@ a { text-decoration: none; }
                 <span class="pop-type"><span class="swatch type-employee"></span>Employee</span>
                 <span class="pop-title">SQLI</span>
                 <span class="pop-role">J2EE Tech Lead &amp; Trainer</span>
-                <span class="pop-when num">Oct 2006 – Jul 2011<span class="pop-dur">5 yrs</span></span>
+                <span class="pop-when num">Oct 2006 - Jul 2011<span class="pop-dur">5 yrs</span></span>
               </span>
             </span>
           </a>
         </div>
         <div class="gantt-group">
           <div class="gantt-group-label">Projects &amp; products</div>
-          <a class="gantt-row kind-mission type-mission" href="#mission-ai-factory-dentalsoft" role="listitem" aria-label="AI Factory @ Dentalsoft, Oct 2026 – Present, 2 mo">
+          <a class="gantt-row kind-mission type-mission" href="#mission-ai-factory-dentalsoft" role="listitem" aria-label="AI Factory @ Dentalsoft, Oct 2026 - Present, 2 mo">
             <span class="gantt-label">AI Factory @ Dentalsoft</span>
             <span class="gantt-dur num">2 mo</span>
             <span class="gantt-track">
@@ -1015,11 +1020,11 @@ a { text-decoration: none; }
                 <span class="pop-type"><span class="swatch type-mission"></span>Client project</span>
                 <span class="pop-title">AI Factory @ Dentalsoft</span>
                 <span class="pop-role">AI Factory Lead · 4SH</span>
-                <span class="pop-when num">Oct 2026 – Present<span class="pop-dur">2 mo</span></span>
+                <span class="pop-when num">Oct 2026 - Present<span class="pop-dur">2 mo</span></span>
               </span>
             </span>
           </a>
-          <a class="gantt-row kind-mission type-selfware" href="#mission-tornade" role="listitem" aria-label="Tornade, Oct 2026 – Present, 2 mo">
+          <a class="gantt-row kind-mission type-selfware" href="#mission-tornade" role="listitem" aria-label="Tornade, Oct 2026 - Present, 2 mo">
             <span class="gantt-label">Tornade</span>
             <span class="gantt-dur num">2 mo</span>
             <span class="gantt-track">
@@ -1028,11 +1033,11 @@ a { text-decoration: none; }
                 <span class="pop-type"><span class="swatch type-selfware"></span>Own product</span>
                 <span class="pop-title">Tornade</span>
                 <span class="pop-role">Creator</span>
-                <span class="pop-when num">Oct 2026 – Present<span class="pop-dur">2 mo</span></span>
+                <span class="pop-when num">Oct 2026 - Present<span class="pop-dur">2 mo</span></span>
               </span>
             </span>
           </a>
-          <a class="gantt-row kind-mission type-mission" href="#mission-jarvis-ecomicro" role="listitem" aria-label="Jarvis @ Ecomicro, Feb 2026 – Oct 2026, 8 mo">
+          <a class="gantt-row kind-mission type-mission" href="#mission-jarvis-ecomicro" role="listitem" aria-label="Jarvis @ Ecomicro, Feb 2026 - Oct 2026, 8 mo">
             <span class="gantt-label">Jarvis @ Ecomicro</span>
             <span class="gantt-dur num">8 mo</span>
             <span class="gantt-track">
@@ -1041,11 +1046,11 @@ a { text-decoration: none; }
                 <span class="pop-type"><span class="swatch type-mission"></span>Client project</span>
                 <span class="pop-title">Jarvis @ Ecomicro</span>
                 <span class="pop-role">Senior Technical &amp; AI leader · 4SH</span>
-                <span class="pop-when num">Feb 2026 – Oct 2026<span class="pop-dur">8 mo</span></span>
+                <span class="pop-when num">Feb 2026 - Oct 2026<span class="pop-dur">8 mo</span></span>
               </span>
             </span>
           </a>
-          <a class="gantt-row kind-mission type-mission" href="#mission-ai-powered-developer-experience-program-betclic" role="listitem" aria-label="AI-Powered Developer Experience Program @ Betclic, Sep 2025 – Jan 2026, 4 mo">
+          <a class="gantt-row kind-mission type-mission" href="#mission-ai-powered-developer-experience-program-betclic" role="listitem" aria-label="AI-Powered Developer Experience Program @ Betclic, Sep 2025 - Jan 2026, 4 mo">
             <span class="gantt-label">DevX AI @ Betclic</span>
             <span class="gantt-dur num">4 mo</span>
             <span class="gantt-track">
@@ -1054,24 +1059,24 @@ a { text-decoration: none; }
                 <span class="pop-type"><span class="swatch type-mission"></span>Client project</span>
                 <span class="pop-title">AI-Powered Developer Experience Program @ Betclic</span>
                 <span class="pop-role">Senior Software Engineer · DevX team @ Betclic</span>
-                <span class="pop-when num">Sep 2025 – Jan 2026<span class="pop-dur">4 mo</span></span>
+                <span class="pop-when num">Sep 2025 - Jan 2026<span class="pop-dur">4 mo</span></span>
               </span>
             </span>
           </a>
-          <a class="gantt-row kind-mission type-mission" href="#mission-ai-poc-beclm" role="listitem" aria-label="AI PoC @ BeCLM, Jan 2025 – Feb 2025, 1 mo">
+          <a class="gantt-row kind-mission type-mission" href="#mission-ai-poc-beclm" role="listitem" aria-label="AI PoC @ BeCLM, Nov 2024 - Feb 2025, 3 mo">
             <span class="gantt-label">AI PoC @ BeCLM</span>
-            <span class="gantt-dur num">1 mo</span>
+            <span class="gantt-dur num">3 mo</span>
             <span class="gantt-track">
-              <span class="gantt-bar" style="left:90.48%;width:1.60%"></span>
-              <span class="gantt-pop pop-end" style="--l:90.48%;--w:1.60%" aria-hidden="true">
+              <span class="gantt-bar" style="left:89.87%;width:1.60%"></span>
+              <span class="gantt-pop pop-end" style="--l:89.87%;--w:1.60%" aria-hidden="true">
                 <span class="pop-type"><span class="swatch type-mission"></span>Client project</span>
                 <span class="pop-title">AI PoC @ BeCLM</span>
                 <span class="pop-role">GenAI Engineer · 4SH</span>
-                <span class="pop-when num">Jan 2025 – Feb 2025<span class="pop-dur">1 mo</span></span>
+                <span class="pop-when num">Nov 2024 - Feb 2025<span class="pop-dur">3 mo</span></span>
               </span>
             </span>
           </a>
-          <a class="gantt-row kind-mission type-mission" href="#mission-marguerite-mobile" role="listitem" aria-label="Marguerite Mobile, Mar 2024 – Jun 2025, 1.5 yr">
+          <a class="gantt-row kind-mission type-mission" href="#mission-marguerite-mobile" role="listitem" aria-label="Marguerite Mobile, Mar 2024 - Jun 2025, 1.5 yr">
             <span class="gantt-label">Marguerite Mobile</span>
             <span class="gantt-dur num">1.5 yr</span>
             <span class="gantt-track">
@@ -1080,11 +1085,11 @@ a { text-decoration: none; }
                 <span class="pop-type"><span class="swatch type-mission"></span>Client project</span>
                 <span class="pop-title">Marguerite Mobile</span>
                 <span class="pop-role">Tech Lead · 4SH</span>
-                <span class="pop-when num">Mar 2024 – Jun 2025<span class="pop-dur">1.5 yr</span></span>
+                <span class="pop-when num">Mar 2024 - Jun 2025<span class="pop-dur">1.5 yr</span></span>
               </span>
             </span>
           </a>
-          <a class="gantt-row kind-mission type-training" href="#mission-training-materials-designer-and-trainer-at-4sh-learning" role="listitem" aria-label="Training Materials Designer and Trainer at 4SH Learning, Nov 2023 – Present, 3 yrs">
+          <a class="gantt-row kind-mission type-training" href="#mission-training-materials-designer-and-trainer-at-4sh-learning" role="listitem" aria-label="Training Materials Designer and Trainer at 4SH Learning, Nov 2023 - Present, 3 yrs">
             <span class="gantt-label">Course designer @ 4SH</span>
             <span class="gantt-dur num">3 yrs</span>
             <span class="gantt-track">
@@ -1093,11 +1098,11 @@ a { text-decoration: none; }
                 <span class="pop-type"><span class="swatch type-training"></span>Training</span>
                 <span class="pop-title">Training Materials Designer and Trainer at 4SH Learning</span>
                 <span class="pop-role">Training, Mentoring · 4SH</span>
-                <span class="pop-when num">Nov 2023 – Present<span class="pop-dur">3 yrs</span></span>
+                <span class="pop-when num">Nov 2023 - Present<span class="pop-dur">3 yrs</span></span>
               </span>
             </span>
           </a>
-          <a class="gantt-row kind-mission type-product" href="#mission-voxxrin-3" role="listitem" aria-label="Voxxrin 3, Apr 2023 – Present, 3.5 yrs">
+          <a class="gantt-row kind-mission type-product" href="#mission-voxxrin-3" role="listitem" aria-label="Voxxrin 3, Apr 2023 - Present, 3.5 yrs">
             <span class="gantt-label">Voxxrin 3</span>
             <span class="gantt-dur num">3.5 yrs</span>
             <span class="gantt-track">
@@ -1106,11 +1111,11 @@ a { text-decoration: none; }
                 <span class="pop-type"><span class="swatch type-product"></span>Own product</span>
                 <span class="pop-title">Voxxrin 3</span>
                 <span class="pop-role">Solution Architect and Implementor · DevXWeb</span>
-                <span class="pop-when num">Apr 2023 – Present<span class="pop-dur">3.5 yrs</span></span>
+                <span class="pop-when num">Apr 2023 - Present<span class="pop-dur">3.5 yrs</span></span>
               </span>
             </span>
           </a>
-          <a class="gantt-row kind-mission type-volunteer" href="#mission-vitemadose" role="listitem" aria-label="ViteMaDose, Apr 2021 – Apr 2023, 2 yrs">
+          <a class="gantt-row kind-mission type-volunteer" href="#mission-vitemadose" role="listitem" aria-label="ViteMaDose, Apr 2021 - Apr 2023, 2 yrs">
             <span class="gantt-label">ViteMaDose</span>
             <span class="gantt-dur num">2 yrs</span>
             <span class="gantt-track">
@@ -1119,11 +1124,11 @@ a { text-decoration: none; }
                 <span class="pop-type"><span class="swatch type-volunteer"></span>Volunteer &amp; community</span>
                 <span class="pop-title">ViteMaDose</span>
                 <span class="pop-role">Frontend Web Developer</span>
-                <span class="pop-when num">Apr 2021 – Apr 2023<span class="pop-dur">2 yrs</span></span>
+                <span class="pop-when num">Apr 2021 - Apr 2023<span class="pop-dur">2 yrs</span></span>
               </span>
             </span>
           </a>
-          <a class="gantt-row kind-mission type-mission" href="#mission-chep-carrier-management-suite" role="listitem" aria-label="CHEP Carrier Management Suite, Jan 2014 – Nov 2023, 10 yrs">
+          <a class="gantt-row kind-mission type-mission" href="#mission-chep-carrier-management-suite" role="listitem" aria-label="CHEP Carrier Management Suite, Jan 2014 - Nov 2023, 10 yrs">
             <span class="gantt-label">CHEP Carrier Management Suite</span>
             <span class="gantt-dur num">10 yrs</span>
             <span class="gantt-track">
@@ -1132,11 +1137,11 @@ a { text-decoration: none; }
                 <span class="pop-type"><span class="swatch type-mission"></span>Client project</span>
                 <span class="pop-title">CHEP Carrier Management Suite</span>
                 <span class="pop-role">Tech Lead · 4SH</span>
-                <span class="pop-when num">Jan 2014 – Nov 2023<span class="pop-dur">10 yrs</span></span>
+                <span class="pop-when num">Jan 2014 - Nov 2023<span class="pop-dur">10 yrs</span></span>
               </span>
             </span>
           </a>
-          <a class="gantt-row kind-mission type-mission" href="#mission-cinatis" role="listitem" aria-label="Cinatis, Oct 2011 – Apr 2020, 8.5 yrs">
+          <a class="gantt-row kind-mission type-mission" href="#mission-cinatis" role="listitem" aria-label="Cinatis, Oct 2011 - Apr 2020, 8.5 yrs">
             <span class="gantt-label">Cinatis</span>
             <span class="gantt-dur num">8.5 yrs</span>
             <span class="gantt-track">
@@ -1145,14 +1150,14 @@ a { text-decoration: none; }
                 <span class="pop-type"><span class="swatch type-mission"></span>Client project</span>
                 <span class="pop-title">Cinatis</span>
                 <span class="pop-role">Tech Lead · 4SH</span>
-                <span class="pop-when num">Oct 2011 – Apr 2020<span class="pop-dur">8.5 yrs</span></span>
+                <span class="pop-when num">Oct 2011 - Apr 2020<span class="pop-dur">8.5 yrs</span></span>
               </span>
             </span>
           </a>
         </div>
         <div class="gantt-group">
           <div class="gantt-group-label">Community</div>
-          <a class="gantt-row kind-community type-volunteer" href="#community-devoxx-france" role="listitem" aria-label="Devoxx France, Dec 2019 – Present, 7 yrs">
+          <a class="gantt-row kind-community type-volunteer" href="#community-devoxx-france" role="listitem" aria-label="Devoxx France, Dec 2019 - Present, 7 yrs">
             <span class="gantt-label">Devoxx France</span>
             <span class="gantt-dur num">7 yrs</span>
             <span class="gantt-track">
@@ -1161,11 +1166,11 @@ a { text-decoration: none; }
                 <span class="pop-type"><span class="swatch type-volunteer"></span>Volunteer &amp; community</span>
                 <span class="pop-title">Devoxx France</span>
                 <span class="pop-role">Talks selection committee member (every year, Nov. to Jan.)</span>
-                <span class="pop-when num">Dec 2019 – Present<span class="pop-dur">7 yrs</span></span>
+                <span class="pop-when num">Dec 2019 - Present<span class="pop-dur">7 yrs</span></span>
               </span>
             </span>
           </a>
-          <a class="gantt-row kind-community type-volunteer" href="#community-bdx-i-o-association" role="listitem" aria-label="BDX I&#x2F;O Association, Nov 2013 – Dec 2016, 3 yrs">
+          <a class="gantt-row kind-community type-volunteer" href="#community-bdx-i-o-association" role="listitem" aria-label="BDX I&#x2F;O Association, Nov 2013 - Dec 2016, 3 yrs">
             <span class="gantt-label">BDX I&#x2F;O Association</span>
             <span class="gantt-dur num">3 yrs</span>
             <span class="gantt-track">
@@ -1174,11 +1179,11 @@ a { text-decoration: none; }
                 <span class="pop-type"><span class="swatch type-volunteer"></span>Volunteer &amp; community</span>
                 <span class="pop-title">BDX I&#x2F;O Association</span>
                 <span class="pop-role">Co-founder and President of the BDX I&#x2F;O conference for developers in Bordeaux</span>
-                <span class="pop-when num">Nov 2013 – Dec 2016<span class="pop-dur">3 yrs</span></span>
+                <span class="pop-when num">Nov 2013 - Dec 2016<span class="pop-dur">3 yrs</span></span>
               </span>
             </span>
           </a>
-          <a class="gantt-row kind-community type-volunteer" href="#community-bordeaux-jug" role="listitem" aria-label="Bordeaux JUG, Jan 2012 – Dec 2014, 3 yrs">
+          <a class="gantt-row kind-community type-volunteer" href="#community-bordeaux-jug" role="listitem" aria-label="Bordeaux JUG, Jan 2012 - Dec 2014, 3 yrs">
             <span class="gantt-label">Bordeaux JUG</span>
             <span class="gantt-dur num">3 yrs</span>
             <span class="gantt-track">
@@ -1187,7 +1192,7 @@ a { text-decoration: none; }
                 <span class="pop-type"><span class="swatch type-volunteer"></span>Volunteer &amp; community</span>
                 <span class="pop-title">Bordeaux JUG</span>
                 <span class="pop-role">Bordeaux Java User Group leader</span>
-                <span class="pop-when num">Jan 2012 – Dec 2014<span class="pop-dur">3 yrs</span></span>
+                <span class="pop-when num">Jan 2012 - Dec 2014<span class="pop-dur">3 yrs</span></span>
               </span>
             </span>
           </a>
@@ -1202,14 +1207,14 @@ a { text-decoration: none; }
       <h2 class="section-title">Projects &amp; products</h2>
       <article class="entry" id="mission-ai-factory-dentalsoft">
         <div class="entry-when">
-          <span class="when-range num">Oct 2026 – Present</span>
+          <span class="when-range num">Oct 2026 - Present</span>
           <span class="when-dur num">2 mo</span>
         </div>
         <div class="entry-body">
           <h3 class="entry-title">AI Factory @ Dentalsoft</h3>
           <p class="entry-meta">AI Factory Lead<span class="sep">·</span>4SH</p>
           <p class="entry-lead">Rolling out an AI Factory <strong>at scale</strong> across Dentalsoft&#39;s whole application portfolio: a dozen developers maintaining a broad and heterogeneous set of applications, built up through successive acquisitions. Goal: bring AI-augmented practices to every stage of software delivery, from specification to production.</p>
-          <ul class="highlights"><li><strong>Every repository migrated</strong>, not a pilot: <strong>60+ repositories</strong> onboarding on the AI SDLC, covering a <strong>20-year software portfolio</strong></li><li>Designing an <strong>AI Factory</strong> impacting every SDLC layer: <strong>development, code reviews, CI/CD, QA &amp; testing, deployment &amp; run, secrets &amp; security, architecture</strong></li><li>Built a shared <strong>AI harness</strong> made of <strong>skills, rules, hooks, MCP connectors and a knowledge base</strong>, with a <strong>compound phase</strong> capitalizing learnings from each task back into the harness</li></ul>
+          <ul class="highlights"><li><strong>Portfolio-wide, not a pilot</strong>: onboarding of <strong>60+ repos</strong> on the AI SDLC just started</li><li>Designing an <strong>AI Factory</strong> impacting every SDLC layer: <strong>development, code reviews, CI/CD, QA &amp; testing, deployment &amp; run, secrets &amp; security, architecture</strong></li><li>Built a shared <strong>AI harness</strong> made of <strong>skills, rules, hooks, MCP connectors and a knowledge base</strong>, with a <strong>compound phase</strong> capitalizing learnings from each task back into the harness</li></ul>
           <details class="more">
             <summary><span class="more-open">2 more details</span><span class="more-close">Hide details</span></summary>
             <div class="more-body">
@@ -1223,20 +1228,28 @@ a { text-decoration: none; }
       </article>
       <article class="entry" id="mission-tornade">
         <div class="entry-when">
-          <span class="when-range num">Oct 2026 – Present</span>
+          <span class="when-range num">Oct 2026 - Present</span>
           <span class="when-dur num">2 mo</span>
         </div>
         <div class="entry-body">
           <h3 class="entry-title">Tornade</h3>
           <p class="entry-meta"><span class="type-pill type-selfware">Selfware</span>Creator</p>
-          <p class="entry-lead">My own Agentic Development Environment (ADE), built since mid-October 2026 and used daily for my own work since end of October 2026. Not public yet.</p>
-          <ul class="highlights"><li><strong>700+ commits</strong> in about 6 weeks, mostly Rust with a TypeScript UI</li><li><strong>Daily driver</strong> for all my AI-assisted development since end of October 2026</li><li>Follows <a href="https://ade-arena.camblor.fr/">ADE Arena</a> (May 2026), my comparison site of existing ADEs</li></ul>
+          <p class="entry-lead">Selfware (software built for my own use): my own Agentic Development Environment (ADE), built since mid-October 2026 and used daily for my own work since end of October 2026. Not public yet.</p>
+          <ul class="highlights"><li><strong>Idea-to-use lead time of 10 min to 1 day</strong> between a feature idea and using it in my daily ADE</li><li><strong>Daily driver</strong> for all my AI-assisted development since end of October 2026</li><li>Built in ~6 weeks in <strong>Rust, a language I never learned</strong></li></ul>
+          <details class="more">
+            <summary><span class="more-open">1 more details</span><span class="more-close">Hide details</span></summary>
+            <div class="more-body">
+              <ul class="highlights"><li>Follows <a href="https://ade-arena.camblor.fr/">ADE Arena</a> (May 2026), my comparison site of existing ADEs</li></ul>
+              
+              
+            </div>
+          </details>
           <p class="tags"><span class="tag">Rust</span><span class="tag">TypeScript</span><span class="tag">Agentic engineering</span><span class="tag">AI DevEx</span></p>
         </div>
       </article>
       <article class="entry" id="mission-jarvis-ecomicro">
         <div class="entry-when">
-          <span class="when-range num">Feb 2026 – Oct 2026</span>
+          <span class="when-range num">Feb 2026 - Oct 2026</span>
           <span class="when-dur num">8 mo</span>
         </div>
         <div class="entry-body">
@@ -1257,7 +1270,7 @@ a { text-decoration: none; }
       </article>
       <article class="entry" id="mission-ai-powered-developer-experience-program-betclic">
         <div class="entry-when">
-          <span class="when-range num">Sep 2025 – Jan 2026</span>
+          <span class="when-range num">Sep 2025 - Jan 2026</span>
           <span class="when-dur num">4 mo</span>
         </div>
         <div class="entry-body">
@@ -1278,39 +1291,39 @@ a { text-decoration: none; }
       </article>
       <article class="entry" id="mission-ai-poc-beclm">
         <div class="entry-when">
-          <span class="when-range num">Jan 2025 – Feb 2025</span>
-          <span class="when-dur num">1 mo</span>
+          <span class="when-range num">Nov 2024 - Feb 2025</span>
+          <span class="when-dur num">3 mo</span>
         </div>
         <div class="entry-body">
           <h3 class="entry-title">AI PoC @ BeCLM</h3>
           <p class="entry-meta">GenAI Engineer<span class="sep">·</span>4SH</p>
-          <p class="entry-lead">Prototype assessing the feasibility of extracting <strong>structured data from PDFs of very uneven quality</strong> (native PDFs as well as skewed scans), benchmarking LLM approaches against their cost.</p>
-          <ul class="highlights"><li><strong>~95% accuracy</strong> (best models) extracting <strong>11 key figures</strong> from ~50 financial statements, where data could be missing</li><li><strong>Benchmarked</strong> gpt-4o, Gemini 1.5 / Vision, Claude 3.5 Sonnet, Mistral, Pixtral, DeepSeek R1</li><li>Built a <strong>document ingestion pipeline</strong>: LangChain on PDF-to-image conversion vs direct PDF processing through LLM APIs</li></ul>
+          <p class="entry-lead">PoC: can LLMs <strong>extract structured data from company documents</strong> (legal acts, financial statements, scans) at an acceptable cost? Stayed a PoC: Vision AI wasn&#39;t production-grade yet.</p>
+          <ul class="highlights"><li><strong>Benchmarked LLMs on quality, cost and latency</strong> (gpt-4o, Claude 3.5, Gemini 1.5, Mistral, LlamaParse)</li><li>Built a cloud <strong>ingestion pipeline</strong> (PDF to image, Vision LLM, <strong>structured JSON output</strong>) with <strong>cost and time tracking</strong> (LangSmith) and <strong>side-by-side comparison</strong> of model outputs</li><li>Built a <strong>RAG</strong> (pgvector, LangChain) answering with <strong>cited sources</strong> (&lt;500 ms, &lt;1 cent per question)</li></ul>
           <details class="more">
-            <summary><span class="more-open">2 more details</span><span class="more-close">Hide details</span></summary>
+            <summary><span class="more-open">1 more details</span><span class="more-close">Hide details</span></summary>
             <div class="more-body">
-              <ul class="highlights"><li>Vue3 benchmarking app to enter expected values and <strong>iterate on prompts</strong> to improve each model&#39;s score</li><li>App built with <strong>AI-assisted development</strong> in Windsurf (~70-80% of the code generated)</li></ul>
+              <ul class="highlights"><li>App built with <strong>AI-assisted development</strong> in Windsurf (~70-80% of the code generated)</li></ul>
               
               
             </div>
           </details>
-          <p class="tags"><span class="tag">LLM</span><span class="tag">Structured Output</span><span class="tag">Vision AI</span><span class="tag">LangChain</span><span class="tag">Vue3</span><span class="tag">Windsurf</span></p>
+          <p class="tags"><span class="tag">LLM</span><span class="tag">Vision AI</span><span class="tag">Structured Output</span><span class="tag">RAG</span><span class="tag">pgvector</span><span class="tag">LangChain</span><span class="tag">LangSmith</span><span class="tag">LlamaParse</span><span class="tag">GCP</span><span class="tag">Vue3</span></p>
         </div>
       </article>
       <article class="entry" id="mission-marguerite-mobile">
         <div class="entry-when">
-          <span class="when-range num">Mar 2024 – Jun 2025</span>
+          <span class="when-range num">Mar 2024 - Jun 2025</span>
           <span class="when-dur num">1.5 yr</span>
         </div>
         <div class="entry-body">
           <h3 class="entry-title">Marguerite Mobile</h3>
           <p class="entry-meta">Tech Lead<span class="sep">·</span>4SH</p>
           <p class="entry-lead">The Marguerite Mobile app aims to provide support to Naxos real estate advisors (Arche group) on the go. I am working as tech lead on setting up the technical stack and integrating the various screens of the app developed in React Native.</p>
-          <ul class="highlights"><li><strong>Geoprospecting</strong> map (MapBox) for advisors</li><li>Application <strong>build matrix</strong> (local/remote, android/ios, appstore/enterprise, physical device/emulator)</li><li><strong>White label</strong> management and packaging</li></ul>
+          <ul class="highlights"><li><strong>Voice AI feature</strong>: &#39;speech to form&#39; filling for advisors, based on the Illuin Voice AI solution</li><li><strong>Geoprospecting</strong> map (MapBox) for advisors</li><li>Application <strong>build matrix</strong> (local/remote, android/ios, appstore/enterprise, physical device/emulator)</li></ul>
           <details class="more">
             <summary><span class="more-open">2 more details</span><span class="more-close">Hide details</span></summary>
             <div class="more-body">
-              <ul class="highlights"><li>Implementation of &#39;speech to form&#39; based on the Illuin Voice AI solution</li><li>Electronic document signing (visit vouchers)</li></ul>
+              <ul class="highlights"><li><strong>White label</strong> management and packaging</li><li>Electronic document signing (visit vouchers)</li></ul>
               
               
             </div>
@@ -1320,7 +1333,7 @@ a { text-decoration: none; }
       </article>
       <article class="entry" id="mission-training-materials-designer-and-trainer-at-4sh-learning">
         <div class="entry-when">
-          <span class="when-range num">Nov 2023 – Present</span>
+          <span class="when-range num">Nov 2023 - Present</span>
           <span class="when-dur num">3 yrs</span>
         </div>
         <div class="entry-body">
@@ -1341,7 +1354,7 @@ a { text-decoration: none; }
       </article>
       <article class="entry" id="mission-voxxrin-3">
         <div class="entry-when">
-          <span class="when-range num">Apr 2023 – Present</span>
+          <span class="when-range num">Apr 2023 - Present</span>
           <span class="when-dur num">3.5 yrs</span>
         </div>
         <div class="entry-body">
@@ -1362,7 +1375,7 @@ a { text-decoration: none; }
       </article>
       <article class="entry" id="mission-vitemadose">
         <div class="entry-when">
-          <span class="when-range num">Apr 2021 – Apr 2023</span>
+          <span class="when-range num">Apr 2021 - Apr 2023</span>
           <span class="when-dur num">2 yrs</span>
         </div>
         <div class="entry-body">
@@ -1383,7 +1396,7 @@ a { text-decoration: none; }
       </article>
       <article class="entry is-long" id="mission-chep-carrier-management-suite">
         <div class="entry-when">
-          <span class="when-range num">Jan 2014 – Nov 2023</span>
+          <span class="when-range num">Jan 2014 - Nov 2023</span>
           <span class="when-dur num">10 yrs</span>
         </div>
         <div class="entry-body">
@@ -1404,7 +1417,7 @@ a { text-decoration: none; }
       </article>
       <article class="entry" id="mission-cinatis">
         <div class="entry-when">
-          <span class="when-range num">Oct 2011 – Apr 2020</span>
+          <span class="when-range num">Oct 2011 - Apr 2020</span>
           <span class="when-dur num">8.5 yrs</span>
         </div>
         <div class="entry-body">
@@ -1422,7 +1435,7 @@ a { text-decoration: none; }
       <h2 class="section-title">Employment</h2>
       <article class="entry" id="work-devxweb-sasu">
         <div class="entry-when">
-          <span class="when-range num">Dec 2023 – Present</span>
+          <span class="when-range num">Dec 2023 - Present</span>
           <span class="when-dur num">3 yrs</span>
         </div>
         <div class="entry-body">
@@ -1443,7 +1456,7 @@ a { text-decoration: none; }
       </article>
       <article class="entry is-long" id="work-4sh">
         <div class="entry-when">
-          <span class="when-range num">Jul 2011 – Present</span>
+          <span class="when-range num">Jul 2011 - Present</span>
           <span class="when-dur num">15.5 yrs</span>
         </div>
         <div class="entry-body">
@@ -1464,7 +1477,7 @@ a { text-decoration: none; }
       </article>
       <article class="entry" id="work-sqli">
         <div class="entry-when">
-          <span class="when-range num">Oct 2006 – Jul 2011</span>
+          <span class="when-range num">Oct 2006 - Jul 2011</span>
           <span class="when-dur num">5 yrs</span>
         </div>
         <div class="entry-body">
@@ -1481,7 +1494,7 @@ a { text-decoration: none; }
       <h2 class="section-title">Community</h2>
       <article class="entry" id="community-devoxx-france">
         <div class="entry-when">
-          <span class="when-range num">Dec 2019 – Present</span>
+          <span class="when-range num">Dec 2019 - Present</span>
           <span class="when-dur num">7 yrs</span>
         </div>
         <div class="entry-body">
@@ -1499,7 +1512,7 @@ a { text-decoration: none; }
       </article>
       <article class="entry" id="community-bdx-i-o-association">
         <div class="entry-when">
-          <span class="when-range num">Nov 2013 – Dec 2016</span>
+          <span class="when-range num">Nov 2013 - Dec 2016</span>
           <span class="when-dur num">3 yrs</span>
         </div>
         <div class="entry-body">
@@ -1517,7 +1530,7 @@ a { text-decoration: none; }
       </article>
       <article class="entry" id="community-bordeaux-jug">
         <div class="entry-when">
-          <span class="when-range num">Jan 2012 – Dec 2014</span>
+          <span class="when-range num">Jan 2012 - Dec 2014</span>
           <span class="when-dur num">3 yrs</span>
         </div>
         <div class="entry-body">
@@ -1561,16 +1574,6 @@ a { text-decoration: none; }
             <p class="pub-title"><a href="https:&#x2F;&#x2F;devx.writizzy.blog&#x2F;p&#x2F;paralleliser-sa-production-agentique-de-code" target="_blank" rel="noopener">IA au quotidien - Paralléliser sa production agentique de code</a></p>
             <p class="pub-meta">Article<span class="sep">·</span>DevX blog</p>
             <p class="pub-summary">Presenting my paradigm shift from sequential to parallel development by leveraging AI agents, Git worktrees, and Kanban orchestration to significantly accelerate delivery.</p>
-            
-          </div>
-        </li>
-        <li class="pub">
-          
-          <span class="pub-date num">Jan 2026</span>
-          <div class="pub-body">
-            <p class="pub-title"><a href="https:&#x2F;&#x2F;devx.writizzy.blog&#x2F;p&#x2F;gerer-ses-quotas-claude-code" target="_blank" rel="noopener">Claude Code au quotidien - Gestion des quotas</a></p>
-            <p class="pub-meta">Article<span class="sep">·</span>DevX blog</p>
-            <p class="pub-summary">Sharing strategies to optimize Claude Pro usage by intelligently managing token quotas across multiple accounts to maximize productivity.</p>
             
           </div>
         </li>
@@ -1642,7 +1645,7 @@ a { text-decoration: none; }
       <div class="skill-level">
         
         <dl class="skill-grid">
-          <div class="skill-row"><dt>AI &amp; Agentic Engineering</dt><dd><span class="kw">Agentic workflows</span><span class="kw">Harness engineering</span><span class="kw">Context engineering</span><span class="kw">AI code reviews</span><span class="kw">Coding assistant benchmarking</span><span class="kw">Parallel agents (worktrees)</span><span class="kw">MCP</span><span class="kw">RAG</span><span class="kw">LLM structured output</span></dd></div><div class="skill-row"><dt>Architecture &amp; Product Engineering</dt><dd><span class="kw">Fullstack architecture</span><span class="kw">Hexagonal architecture</span><span class="kw">Event-driven systems</span><span class="kw">Monorepo strategies</span><span class="kw">Design to cost</span><span class="kw">Product ownership</span><span class="kw">UX design</span></dd></div><div class="skill-row"><dt>DevEx &amp; Technical Leadership</dt><dd><span class="kw">Developer enablement</span><span class="kw">CI&#x2F;CD</span><span class="kw">Engineering communities</span><span class="kw">Mentoring</span><span class="kw">Training design</span><span class="kw">Technical leadership</span></dd></div><div class="skill-row"><dt>Core Stack</dt><dd><span class="kw">TypeScript</span><span class="kw">JavaScript</span><span class="kw">Node.js</span><span class="kw">Angular</span><span class="kw">Vue3</span><span class="kw">React Native</span><span class="kw">Java</span><span class="kw">Kotlin</span><span class="kw">Spring Boot</span><span class="kw">SQL</span><span class="kw">Firestore</span><span class="kw">Kafka</span><span class="kw">Docker</span><span class="kw">Git</span></dd></div><div class="skill-row"><dt>Tools &amp; Platforms</dt><dd><span class="kw">Claude Code</span><span class="kw">Codex</span><span class="kw">Cursor</span><span class="kw">Expo &#x2F; EAS</span><span class="kw">PWA</span><span class="kw">Apache Cordova</span><span class="kw">Google Cloud</span><span class="kw">Firebase</span><span class="kw">Microsoft Azure</span><span class="kw">AWS</span><span class="kw">GitHub Actions</span><span class="kw">Bitrise</span><span class="kw">Sentry</span></dd></div>
+          <div class="skill-row"><dt>AI &amp; Agentic Engineering</dt><dd><span class="kw">Agentic workflows</span><span class="kw">Harness engineering</span><span class="kw">Context engineering</span><span class="kw">AI code reviews</span><span class="kw">Coding assistant benchmarking</span><span class="kw">Parallel agents (worktrees)</span><span class="kw">MCP</span><span class="kw">RAG (pgvector)</span><span class="kw">Vision AI &amp; structured output</span><span class="kw">LLM benchmarking &amp; observability</span></dd></div><div class="skill-row"><dt>Architecture &amp; Product Engineering</dt><dd><span class="kw">Fullstack architecture</span><span class="kw">Hexagonal architecture</span><span class="kw">Event-driven systems</span><span class="kw">Monorepo strategies</span><span class="kw">Design to cost</span><span class="kw">Product ownership</span><span class="kw">UX design</span></dd></div><div class="skill-row"><dt>DevEx &amp; Technical Leadership</dt><dd><span class="kw">Developer enablement</span><span class="kw">CI&#x2F;CD</span><span class="kw">Engineering communities</span><span class="kw">Mentoring</span><span class="kw">Training design</span><span class="kw">Technical leadership</span></dd></div><div class="skill-row"><dt>Core Stack</dt><dd><span class="kw">TypeScript</span><span class="kw">JavaScript</span><span class="kw">Node.js</span><span class="kw">Angular</span><span class="kw">Vue3</span><span class="kw">React Native</span><span class="kw">Java</span><span class="kw">Kotlin</span><span class="kw">Spring Boot</span><span class="kw">SQL</span><span class="kw">Firestore</span><span class="kw">Kafka</span><span class="kw">Docker</span><span class="kw">Git</span></dd></div><div class="skill-row"><dt>Tools &amp; Platforms</dt><dd><span class="kw">Claude Code</span><span class="kw">Codex</span><span class="kw">Cursor</span><span class="kw">Expo &#x2F; EAS</span><span class="kw">PWA</span><span class="kw">Apache Cordova</span><span class="kw">Google Cloud</span><span class="kw">Firebase</span><span class="kw">Microsoft Azure</span><span class="kw">AWS</span><span class="kw">GitHub Actions</span><span class="kw">Bitrise</span><span class="kw">Sentry</span></dd></div>
         </dl>
       </div>
     </section>
