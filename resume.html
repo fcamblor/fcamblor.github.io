@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Frédéric Camblor · Resume</title>
-  <meta name="description" content="Software Engineer &amp; Technical Leader · AI, DevEx &amp; Product Engineering">
+  <meta name="description" content="Lead AI Engineer · AI-powered tooling, Agentic workflows &amp; Product Engineering">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
@@ -662,7 +662,12 @@ a { text-decoration: none; }
 .rail-block.contact { grid-row: span 2; }
 .rail-title { font-size: 6.6pt; margin-bottom: 1.5mm; }
 .facts { gap: .8mm; }
-.facts > div { grid-template-columns: 15mm 1fr; gap: 2mm; }
+/* Label and value share one line box (not two grid columns) so text extractors
+   (ATS parsers, pdftotext) read "Email fred@..." as a pair instead of two blocks. */
+.facts > div { display: block; }
+.facts dt { display: inline; }
+.facts dt::after { content: ":"; }
+.facts dd { display: inline; margin-left: .8mm; }
 .plain { gap: 1.2mm; }
 .toc, .downloads, .toggle-all { display: none !important; }
 
@@ -862,6 +867,9 @@ a { text-decoration: none; }
 /* Full PDF: Employment and Community run full width, one after the other,
    so a page break never splits the columns unevenly */
 .is-full .duo { display: block; }
+/* Employer to projects links are redundant on paper (projects are listed just above);
+   dropping them keeps SQLI from being left alone at the top of a page */
+.is-full #employment .entry-links { display: none; }
 .is-full .duo .entry-when { position: absolute; top: 3.4mm; text-align: right; margin-top: 0; }
 .is-full .duo .entry-title, .is-full .duo .entry-meta { padding-right: 42mm; }
 /* Long entries (CHEP) stay in one piece in the full PDF */
@@ -874,9 +882,9 @@ a { text-decoration: none; }
     <img class="portrait" src="https:&#x2F;&#x2F;2.gravatar.com&#x2F;avatar&#x2F;d6ce7477c41fbbf9427562ef52e66f46e8cb776ccfb2fe55876813697c5f669c?size&#x3D;512&amp;d&#x3D;initials" alt="Portrait of Frédéric Camblor" width="96" height="96">
     <div class="masthead-text">
       <h1 class="name">Frédéric Camblor</h1>
-      <p class="label">Software Engineer &amp; Technical Leader · AI, DevEx &amp; Product Engineering</p>
+      <p class="label">Lead AI Engineer · AI-powered tooling, Agentic workflows &amp; Product Engineering</p>
       
-      <p class="lead"><strong>20 years building and leading web &amp; mobile products, working closely with business stakeholders.</strong> Now focused on applied AI, agentic systems and engineering transformation, combining hands-on AI engineering with product ownership and cross-team technical leadership.</p>
+      <p class="lead"><strong>I build tools with AI that boost team delivery</strong>, shipping in hours what used to take sprints, without compromising on architecture and quality. Backed by 20 years of web &amp; mobile products, and by running my own SaaS end to end, from roadmap to production.</p>
       
     </div>
   </header>
@@ -989,8 +997,8 @@ a { text-decoration: none; }
             <span class="gantt-label">DevXWeb (SASU)</span>
             <span class="gantt-dur num">3 yrs</span>
             <span class="gantt-track">
-              <span class="gantt-bar is-current" style="left:85.32%;width:14.30%"></span>
-              <span class="gantt-pop pop-end" style="--l:85.32%;--w:14.30%" aria-hidden="true">
+              <span class="gantt-bar is-current" style="left:85.32%;width:14.31%"></span>
+              <span class="gantt-pop pop-end" style="--l:85.32%;--w:14.31%" aria-hidden="true">
                 <span class="pop-type"><span class="swatch type-self-employed"></span>Self-employed</span>
                 <span class="pop-title">DevXWeb (SASU)</span>
                 <span class="pop-role">Founder &amp; Entrepreneur</span>
@@ -1002,8 +1010,8 @@ a { text-decoration: none; }
             <span class="gantt-label">4SH</span>
             <span class="gantt-dur num">15.5 yrs</span>
             <span class="gantt-track">
-              <span class="gantt-bar is-current" style="left:26.28%;width:73.33%"></span>
-              <span class="gantt-pop" style="--l:26.28%;--w:73.33%" aria-hidden="true">
+              <span class="gantt-bar is-current" style="left:26.28%;width:73.35%"></span>
+              <span class="gantt-pop" style="--l:26.28%;--w:73.35%" aria-hidden="true">
                 <span class="pop-type"><span class="swatch type-employee"></span>Employee</span>
                 <span class="pop-title">4SH</span>
                 <span class="pop-role">Senior Software Engineer</span>
@@ -1109,8 +1117,8 @@ a { text-decoration: none; }
             <span class="gantt-label">Course designer @ 4SH</span>
             <span class="gantt-dur num">3 yrs</span>
             <span class="gantt-track">
-              <span class="gantt-bar is-current" style="left:84.92%;width:14.70%"></span>
-              <span class="gantt-pop pop-end" style="--l:84.92%;--w:14.70%" aria-hidden="true">
+              <span class="gantt-bar is-current" style="left:84.92%;width:14.71%"></span>
+              <span class="gantt-pop pop-end" style="--l:84.92%;--w:14.71%" aria-hidden="true">
                 <span class="pop-type"><span class="swatch type-training"></span>Training</span>
                 <span class="pop-title">Training Materials Designer and Trainer at 4SH Learning</span>
                 <span class="pop-role">Training, Mentoring · 4SH</span>
@@ -1122,8 +1130,8 @@ a { text-decoration: none; }
             <span class="gantt-label">Voxxrin 3</span>
             <span class="gantt-dur num">3.5 yrs</span>
             <span class="gantt-track">
-              <span class="gantt-bar is-current" style="left:82.14%;width:17.47%"></span>
-              <span class="gantt-pop pop-end" style="--l:82.14%;--w:17.47%" aria-hidden="true">
+              <span class="gantt-bar is-current" style="left:82.14%;width:17.49%"></span>
+              <span class="gantt-pop pop-end" style="--l:82.14%;--w:17.49%" aria-hidden="true">
                 <span class="pop-type"><span class="swatch type-product"></span>Own product</span>
                 <span class="pop-title">Voxxrin 3</span>
                 <span class="pop-role">Founder &amp; Product Engineer · DevXWeb</span>
@@ -1177,8 +1185,8 @@ a { text-decoration: none; }
             <span class="gantt-label">Devoxx France</span>
             <span class="gantt-dur num">7 yrs</span>
             <span class="gantt-track">
-              <span class="gantt-bar is-current" style="left:66.27%;width:33.35%"></span>
-              <span class="gantt-pop pop-end" style="--l:66.27%;--w:33.35%" aria-hidden="true">
+              <span class="gantt-bar is-current" style="left:66.27%;width:33.36%"></span>
+              <span class="gantt-pop pop-end" style="--l:66.27%;--w:33.36%" aria-hidden="true">
                 <span class="pop-type"><span class="swatch type-volunteer"></span>Volunteer &amp; community</span>
                 <span class="pop-title">Devoxx France</span>
                 <span class="pop-role">Talks selection committee member (every year, Nov. to Jan.)</span>
@@ -1314,7 +1322,7 @@ a { text-decoration: none; }
           <h3 class="entry-title">AI PoC @ BeCLM</h3>
           <p class="entry-meta">GenAI Engineer<span class="sep">·</span>4SH</p>
           <p class="entry-lead">PoC: can LLMs <strong>extract structured data from company documents</strong> (legal acts, financial statements, scans) at an acceptable cost? The evaluation identified reliability limitations that prevented production deployment at the time.</p>
-          <ul class="highlights"><li><strong>Benchmarked LLMs on quality, cost and latency</strong> (gpt-4o, Claude 3.5, Gemini 1.5, Mistral, LlamaParse)</li><li>Built a cloud <strong>ingestion pipeline</strong> (PDF to image, Vision LLM, <strong>structured JSON output</strong>) with <strong>LLM observability in LangSmith</strong> (tokens, cost, time) and <strong>side-by-side comparison</strong> of model outputs</li><li>Built a <strong>RAG</strong> (pgvector, LangChain) answering with <strong>cited sources</strong> (&lt;500 ms, &lt;1 cent per question)</li></ul>
+          <ul class="highlights"><li><strong>Benchmarked LLMs on quality, cost and latency</strong> (gpt-4o, Claude 3.5, Gemini 1.5, Mistral, LlamaParse)</li><li>Built a cloud <strong>ingestion pipeline</strong> (PDF to image, Vision LLM, <strong>structured JSON output</strong>, <strong>embeddings</strong>) with <strong>LLM observability in LangSmith</strong> (tokens, cost, time) and <strong>side-by-side comparison</strong> of model outputs</li><li>Built a <strong>RAG</strong> (pgvector, LangChain) answering with <strong>cited sources</strong> (&lt;500 ms, &lt;1 cent per question)</li></ul>
           <details class="more">
             <summary><span class="more-open">1 more details</span><span class="more-close">Hide details</span></summary>
             <div class="more-body">
@@ -1323,7 +1331,7 @@ a { text-decoration: none; }
               
             </div>
           </details>
-          <p class="tags"><span class="tag">LLM</span><span class="tag">Vision AI</span><span class="tag">Structured Output</span><span class="tag">RAG</span><span class="tag">pgvector</span><span class="tag">LangChain</span><span class="tag">LangSmith</span><span class="tag">LlamaParse</span><span class="tag">GCP</span><span class="tag">Vue3</span></p>
+          <p class="tags"><span class="tag">LLM</span><span class="tag">Vision AI</span><span class="tag">Structured Output</span><span class="tag">RAG</span><span class="tag">Embeddings</span><span class="tag">pgvector</span><span class="tag">LangChain</span><span class="tag">LangSmith</span><span class="tag">LlamaParse</span><span class="tag">GCP</span><span class="tag">Vue3</span></p>
         </div>
       </article>
       <article class="entry" id="mission-marguerite-mobile">
@@ -1457,7 +1465,7 @@ a { text-decoration: none; }
         <div class="entry-body">
           <h3 class="entry-title">DevXWeb (SASU)</h3>
           <p class="entry-meta"><span class="type-pill type-self-employed">Self-employed</span>Founder &amp; Entrepreneur</p>
-          <p class="entry-lead">Created DevXWeb, my own company, to turn the Voxxrin open-source project into a sustainable software product business. Building a B2B SaaS platform for conference organizers and attendees, managing all aspects from technical development to go-to-market strategy.</p>
+          <p class="entry-lead">My own company, run alongside my 4SH position, to operate Voxxrin as a SaaS product (roadmap, pricing, delivery, operations): a B2B platform for conference organizers and attendees, born from the Voxxrin open-source project.</p>
           <ul class="highlights"><li><strong>Self-funded</strong>, no external investors</li><li><strong>Architect</strong> of business model: licensing, pricing, and revenue streams for Voxxrin SaaS</li><li>Full entrepreneurial <strong>ownership</strong>: product strategy, technical roadmap, market positioning</li></ul>
           <details class="more">
             <summary><span class="more-open">2 more details</span><span class="more-close">Hide details</span></summary>
@@ -1661,7 +1669,7 @@ a { text-decoration: none; }
       <div class="skill-level">
         
         <dl class="skill-grid">
-          <div class="skill-row"><dt>AI &amp; Agentic Engineering</dt><dd><span class="kw">Agentic workflows</span><span class="kw">Harness engineering</span><span class="kw">Context engineering</span><span class="kw">AI code reviews</span><span class="kw">Coding assistant benchmarking</span><span class="kw">Parallel agents (worktrees)</span><span class="kw">MCP</span><span class="kw">RAG (pgvector)</span><span class="kw">Vision AI &amp; structured output</span><span class="kw">LLM benchmarking &amp; observability</span></dd></div><div class="skill-row"><dt>Architecture &amp; Product Engineering</dt><dd><span class="kw">Fullstack architecture</span><span class="kw">Hexagonal architecture</span><span class="kw">Event-driven systems</span><span class="kw">Monorepo strategies</span><span class="kw">Design to cost</span><span class="kw">Product ownership</span><span class="kw">UX design</span></dd></div><div class="skill-row"><dt>DevEx &amp; Technical Leadership</dt><dd><span class="kw">Developer enablement</span><span class="kw">CI&#x2F;CD</span><span class="kw">Engineering communities</span><span class="kw">Mentoring</span><span class="kw">Training design</span><span class="kw">Technical leadership</span></dd></div><div class="skill-row"><dt>Core Stack</dt><dd><span class="kw">TypeScript</span><span class="kw">JavaScript</span><span class="kw">Node.js</span><span class="kw">Angular</span><span class="kw">Vue3</span><span class="kw">React Native</span><span class="kw">Java</span><span class="kw">Kotlin</span><span class="kw">Spring Boot</span><span class="kw">SQL</span><span class="kw">Firestore</span><span class="kw">Kafka</span><span class="kw">Docker</span><span class="kw">Git</span></dd></div><div class="skill-row"><dt>Tools &amp; Platforms</dt><dd><span class="kw">Claude Code</span><span class="kw">Codex</span><span class="kw">Cursor</span><span class="kw">Expo &#x2F; EAS</span><span class="kw">PWA</span><span class="kw">Apache Cordova</span><span class="kw">Google Cloud</span><span class="kw">Firebase</span><span class="kw">Microsoft Azure</span><span class="kw">AWS</span><span class="kw">GitHub Actions</span><span class="kw">Bitrise</span><span class="kw">Sentry</span></dd></div>
+          <div class="skill-row"><dt>AI &amp; Agentic Engineering</dt><dd><span class="kw">Agentic workflows</span><span class="kw">Harness engineering</span><span class="kw">Context engineering</span><span class="kw">AI code reviews</span><span class="kw">Coding assistant benchmarking</span><span class="kw">Parallel agents (worktrees)</span><span class="kw">MCP</span><span class="kw">RAG (pgvector)</span><span class="kw">Vision AI &amp; structured output</span><span class="kw">LLM benchmarking &amp; observability</span></dd></div><div class="skill-row"><dt>Architecture &amp; Product Engineering</dt><dd><span class="kw">Fullstack architecture</span><span class="kw">Hexagonal architecture</span><span class="kw">Event-driven systems</span><span class="kw">Monorepo strategies</span><span class="kw">Design to cost</span><span class="kw">Product ownership</span><span class="kw">UX design</span></dd></div><div class="skill-row"><dt>DevEx &amp; Technical Leadership</dt><dd><span class="kw">Developer enablement</span><span class="kw">CI&#x2F;CD</span><span class="kw">Engineering communities</span><span class="kw">Mentoring</span><span class="kw">Training design</span><span class="kw">Technical leadership</span></dd></div><div class="skill-row"><dt>Core Stack</dt><dd><span class="kw">TypeScript</span><span class="kw">JavaScript</span><span class="kw">Node.js</span><span class="kw">Angular</span><span class="kw">Vue3</span><span class="kw">React Native</span><span class="kw">Java</span><span class="kw">Kotlin</span><span class="kw">Spring Boot</span><span class="kw">SQL</span><span class="kw">Firestore</span><span class="kw">Kafka</span><span class="kw">Docker</span><span class="kw">Git</span></dd></div><div class="skill-row"><dt>Tools &amp; Platforms</dt><dd><span class="kw">Claude Code</span><span class="kw">Codex</span><span class="kw">Cursor</span><span class="kw">Expo &#x2F; EAS</span><span class="kw">PWA</span><span class="kw">Apache Cordova</span><span class="kw">Google Cloud</span><span class="kw">Firebase</span><span class="kw">Microsoft Azure</span><span class="kw">AWS</span><span class="kw">Kubernetes</span><span class="kw">GitHub Actions</span><span class="kw">Bitrise</span><span class="kw">Sentry</span></dd></div>
         </dl>
       </div>
     </section>
