@@ -196,7 +196,15 @@ html { scrollbar-color: var(--rule-strong) transparent; }
   gap: 48px;
   padding-top: 40px !important;
 }
-.intent .section-title { font-size: 20px; margin-bottom: 14px; }
+.intent .section-title { font-size: 20px; margin-bottom: 14px; color: var(--accent-ink); }
+/* The pitch: one tinted panel lifts "Looking for" / "What I offer" off the page */
+#intent.intent {
+  margin-top: 36px;
+  padding: 28px 32px 30px !important;
+  background: var(--accent-wash);
+  border-radius: 14px;
+}
+.intent-list > li strong { color: var(--ink); }
 .intent-list { display: grid; gap: 12px; counter-reset: i; }
 .intent-list > li {
   position: relative;
@@ -757,11 +765,19 @@ a { text-decoration: none; }
 .is-full .content > section { padding-top: 5mm; }
 .is-full #skills { break-inside: auto; }
 .skill-row { break-inside: avoid; }
-/* Print keeps its own intent / skills layout */
-.intent { grid-template-columns: 1fr 1.4fr; }
-.intent-col:first-child .intent-list { grid-template-columns: 1fr; }
-.intent-col:last-child .intent-list { display: grid; columns: auto; }
-.intent-col:last-child .intent-list > li { margin-bottom: 0; }
+/* Intent mirrors the web: "Looking for" as a 3-up band, "What I offer" flows on two columns */
+.intent { grid-template-columns: 1fr; gap: 3.5mm; }
+.intent-col:first-child .intent-list { grid-template-columns: repeat(3, 1fr); column-gap: 6mm; }
+.intent-col:last-child .intent-list { display: block; columns: 2; column-gap: 8mm; }
+.intent-col:last-child .intent-list > li { break-inside: avoid; margin-bottom: 1.6mm; }
+.is-condensed .intent-col:last-child .intent-list > li { margin-bottom: 1mm; }
+/* Pitch panel, sized so the block keeps the same footprint as without it */
+#intent.intent { margin-top: 3mm; padding: 3mm 4mm 1.6mm !important; border-radius: 3mm; gap: 2.5mm; }
+.intent .section-title { margin-bottom: 1.4mm; }
+.is-condensed #intent.intent { margin-top: 1mm; padding: 2.2mm 3mm 1mm !important; gap: 1.8mm; }
+.is-condensed .intent-col:first-child .intent-list { column-gap: 4mm; }
+.is-condensed .intent-col:last-child .intent-list { column-gap: 6mm; }
+.is-condensed .intent .section-title { margin-bottom: 1mm; }
 .skill-grid { grid-template-columns: 1fr; }
 .skill-row { grid-template-columns: 44mm 1fr; column-gap: 5mm; }
 .is-condensed .skill-grid { grid-template-columns: 1fr 1fr; }
@@ -868,11 +884,11 @@ a { text-decoration: none; }
   <aside class="rail" aria-label="Contact and key facts">
     <div class="rail-inner">
       <section class="rail-block downloads" aria-label="Download as PDF">
-        <a class="dl dl-primary" href="resume.pdf" download="Frederic-Camblor-Resume.pdf">
+        <a class="dl dl-primary" href="resume.pdf" download="Frederic-Camblor-Resume.pdf" target="_blank" rel="noopener">
           <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8m0 0L4.5 6.5M8 10l3.5-3.5M3 13h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
           <span>Download PDF<small>Full, all details</small></span>
         </a>
-        <a class="dl" href="resume-condensed.pdf" download="Frederic-Camblor-Resume-2-pages.pdf">
+        <a class="dl" href="resume-condensed.pdf" download="Frederic-Camblor-Resume-2-pages.pdf" target="_blank" rel="noopener">
           <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8m0 0L4.5 6.5M8 10l3.5-3.5M3 13h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
           <span>2-page PDF<small>Condensed</small></span>
         </a>
@@ -948,14 +964,14 @@ a { text-decoration: none; }
           <li><strong>Influence without authority</strong>: led 4SH&#39;s <strong>~50-dev</strong> community, <strong>DevoxxFR</strong> CFP committee since 2019
             
           </li>
-          <li><strong>Fast shipping</strong>: AI-built tools, <strong>10 min to 1 day</strong> from idea to use
+          <li><strong>Fast shipping</strong>: AI-built tools, <strong>10 min to half a day</strong> from idea to use
             
           </li>
           <li><strong>Large-scale delivery</strong>: <strong>BDX I/O</strong> co-founder, ViteMaDose (<strong>1.2M daily users</strong>), Voxxrin SaaS, <strong>10-year</strong> CHEP product
             
           </li>
           <li><strong>Expertise areas</strong>
-            <ul class="sub"><li><strong>Fully agentic since Sep. 2025</strong>: no hand-written code, no compromise on architecture and quality</li><li><strong>Agentic engineering</strong>: workflows, AI harness, context engineering, AI code reviews, assistant benchmarking, MCP, RAG</li><li><strong>Fullstack TS</strong>: JS/TS trainings, Angular/React/Vue3, production mobile apps (iOS &amp; Android), NestJS</li><li><strong>JVM expertise</strong>: Java, Kotlin, Spring</li></ul>
+            <ul class="sub"><li><strong>Fully agentic since Sep. 2025</strong>: no hand-written code, without compromising on architecture and quality</li><li><strong>Agentic engineering</strong>: workflows, AI harness, context engineering, AI code reviews, assistant benchmarking, MCP, RAG</li><li><strong>Fullstack TS</strong>: JS/TS trainings, Angular/React/Vue3, production mobile apps (iOS &amp; Android), NestJS</li><li><strong>JVM expertise</strong>: Java, Kotlin, Spring</li></ul>
           </li>
         </ul>
       </div>
@@ -1003,7 +1019,7 @@ a { text-decoration: none; }
               <span class="gantt-pop" style="--l:3.57%;--w:22.70%" aria-hidden="true">
                 <span class="pop-type"><span class="swatch type-employee"></span>Employee</span>
                 <span class="pop-title">SQLI</span>
-                <span class="pop-role">J2EE Tech Lead &amp; Trainer</span>
+                <span class="pop-role">J2EE Tech Lead (Service Center) &amp; Trainer</span>
                 <span class="pop-when num">Oct 2006 - Jul 2011<span class="pop-dur">5 yrs</span></span>
               </span>
             </span>
@@ -1213,7 +1229,7 @@ a { text-decoration: none; }
         <div class="entry-body">
           <h3 class="entry-title">AI Factory @ Dentalsoft</h3>
           <p class="entry-meta">AI Factory Lead<span class="sep">·</span>4SH</p>
-          <p class="entry-lead">Rolling out an AI Factory <strong>at scale</strong> across Dentalsoft&#39;s whole application portfolio: a dozen developers maintaining a broad and heterogeneous set of applications, built up through successive acquisitions. Goal: bring AI-augmented practices to every stage of software delivery, from specification to production.</p>
+          <p class="entry-lead">Rolling out an AI Factory <strong>at scale</strong> across Dentalsoft&#39;s whole application portfolio: a dozen developers maintaining a broad and heterogeneous set of applications, built up through successive acquisitions. Goal: bring AI-augmented practices to every stage of software delivery, from specification to production, in <strong>close collaboration with stakeholders</strong>.</p>
           <ul class="highlights"><li><strong>Portfolio-wide, not a pilot</strong>: initiated AI SDLC rollout across <strong>60+ repositories</strong></li><li>Designing an <strong>AI Factory</strong> impacting every SDLC layer: <strong>development, code reviews, CI/CD, QA &amp; testing, deployment &amp; run, secrets &amp; security, architecture</strong></li><li>Built a shared <strong>AI harness</strong> made of <strong>skills, rules, hooks, MCP connectors and a knowledge base</strong>, with a <strong>compound phase</strong> capturing and reusing lessons learned from each task in the harness</li></ul>
           <details class="more">
             <summary><span class="more-open">2 more details</span><span class="more-close">Hide details</span></summary>
@@ -1235,11 +1251,11 @@ a { text-decoration: none; }
           <h3 class="entry-title">Tornade</h3>
           <p class="entry-meta"><span class="type-pill type-selfware">Selfware</span>Creator, personal engineering tool</p>
           <p class="entry-lead">Selfware (software built for my own use): my own Agentic Development Environment (ADE), built since mid-October 2026 and used daily for my own work since end of October 2026. Not public yet.</p>
-          <ul class="highlights"><li><strong>Idea-to-use lead time of 10 min to 1 day</strong> between a feature idea and using it in my daily ADE</li><li><strong>Daily driver</strong> for all my AI-assisted development since end of October 2026</li><li>Built in ~6 weeks using <strong>Rust</strong>, despite having <strong>no prior experience</strong> with the language</li></ul>
+          <ul class="highlights"><li><strong>Idea-to-use lead time of 10 min to half a day</strong> between a feature idea and using it in my daily ADE</li><li><strong>Daily driver</strong> for all my AI-assisted development since end of October 2026</li><li>Built in ~6 weeks using <strong>Rust</strong>, despite having <strong>no prior experience</strong> with the language</li></ul>
           <details class="more">
             <summary><span class="more-open">1 more details</span><span class="more-close">Hide details</span></summary>
             <div class="more-body">
-              <ul class="highlights"><li>Follows <a href="https://ade-arena.camblor.fr/">ADE Arena</a> (May 2026), my comparison site of existing ADEs</li></ul>
+              <ul class="highlights"><li>Follows <a href="https://ade-arena.camblor.fr/" target="_blank" rel="noopener">ADE Arena</a> (May 2026), my comparison site of existing ADEs</li></ul>
               
               
             </div>
@@ -1408,7 +1424,7 @@ a { text-decoration: none; }
             <summary><span class="more-open">11 more details</span><span class="more-close">Hide details</span></summary>
             <div class="more-body">
               <ul class="highlights"><li>Grew from <strong>sole engineer to a 10-15 people team</strong> (with 6-7 full time devs during peaks)</li><li>160KLoC of TS + 170KLoC of Java when I handed over the project end of 2023</li></ul>
-              <ol class="log"><li><span class="log-year num">2014</span><span>Bootstrapped the initial Carrier Mobile App for materials tracking (pick &amp; drop)</span></li><li><span class="log-year num">2016</span><span>Creation of a backend monolith bridging with other CHEP Services (SAP, TMS, CRM, EAI)</span></li><li><span class="log-year num">2016</span><span>16KLoC codebase incrementally migrated to Typescript</span></li><li><span class="log-year num">2017</span><span>Backoffice app creation for CHEP Operators</span></li><li><span class="log-year num">2018</span><span>Industrialised release processes with docker builds in Google Cloud Build and Bitrise</span></li><li><span class="log-year num">2020</span><span>New TMS integration: Blueyonder</span></li><li><span class="log-year num">2021</span><span>New lightweight app named CICO</span></li><li><span class="log-year num">2021</span><span>Moved from enterprise store to App Stores</span></li><li><span class="log-year num">2023</span><span>Introduced Kafka into the backend stack, transitioning to an event-based architecture</span></li></ol>
+              <ol class="log"><li><span class="log-year num">2014</span><span>Bootstrapped the initial Carrier Mobile App for materials tracking (pick &amp; drop)</span></li><li><span class="log-year num">2016</span><span>Creation of a backend monolith bridging with other CHEP Services (SAP, TMS, CRM, EAI)</span></li><li><span class="log-year num">2016</span><span>16KLoC mobile app codebase incrementally migrated to Typescript</span></li><li><span class="log-year num">2017</span><span>Backoffice app creation for CHEP Operators</span></li><li><span class="log-year num">2018</span><span>Industrialised release processes with docker builds in Google Cloud Build and Bitrise</span></li><li><span class="log-year num">2020</span><span>New TMS integration: Blueyonder</span></li><li><span class="log-year num">2021</span><span>New lightweight app named CICO</span></li><li><span class="log-year num">2021</span><span>Moved from enterprise store to App Stores</span></li><li><span class="log-year num">2023</span><span>Introduced Kafka into the backend stack, transitioning to an event-based architecture</span></li></ol>
               
             </div>
           </details>
@@ -1482,9 +1498,9 @@ a { text-decoration: none; }
         </div>
         <div class="entry-body">
           <h3 class="entry-title">SQLI</h3>
-          <p class="entry-meta">J2EE Tech Lead &amp; Trainer<span class="sep">·</span><a href="https:&#x2F;&#x2F;www.sqli.com&#x2F;" target="_blank" rel="noopener">sqli.com</a></p>
+          <p class="entry-meta">J2EE Tech Lead (Service Center) &amp; Trainer<span class="sep">·</span><a href="https:&#x2F;&#x2F;www.sqli.com&#x2F;" target="_blank" rel="noopener">sqli.com</a></p>
           <p class="entry-lead">Participation in pre-sales and then in the launch of the Bordeaux Service Center, which increased the Bordeaux agency&#39;s workforce from 15 people when I arrived in 2006 to more than 75 people when I left in 2011. Support for teams at the Bordeaux Service Center, particularly on projects for La Banque Postale.</p>
-          <ul class="highlights"><li>Contributed to the <strong>Service Center creation</strong></li><li>Worked for La Banque Postale, Bordeaux Metropole, Lectra</li><li><strong>Trainer</strong> on multiple courses: Maven, Java, J2EE, Git, Liferay</li></ul>
+          <ul class="highlights"><li>One of the <strong>tech leads of the Service Center</strong>, contributing to its creation</li><li>Worked for La Banque Postale, Bordeaux Metropole, Lectra</li><li><strong>Trainer</strong> on multiple courses: Maven, Java, J2EE, Git, Liferay</li></ul>
           
         </div>
       </article>
