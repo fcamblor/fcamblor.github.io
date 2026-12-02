@@ -823,8 +823,10 @@ a { text-decoration: none; }
 .duo { display: grid; grid-template-columns: 1fr 1fr; column-gap: 7mm; }
 .duo .entry-title, .duo .entry-meta { padding-right: 0; }
 .duo .entry-when { position: static; text-align: left; margin-top: .3mm; }
-.is-full .skill-row { padding: .6mm 0; } .is-full .pub { padding: 1mm 0; }
-</style>
+/* Sections inside .duo are not direct children of .content: give them the same top rhythm */
+.content > .duo > section { padding-top: 5mm; }
+.is-condensed .content > .duo > section { padding-top: 3.5mm; }
+.is-full .skill-row { padding: .6mm 0; } .is-full .pub { padding: 1mm 0; }</style>
 </head>
 <body class="is-screen">
 <div class="page">
