@@ -164,19 +164,32 @@ html { scrollbar-color: var(--rule-strong) transparent; }
 .toc a:hover { color: var(--ink); }
 .toc a.is-active { color: var(--ink); font-weight: 600; border-left-color: var(--accent); }
 
+/* Section header carrying a page-wide control: the "expand all" sits on the title's
+   baseline, right where the per-entry "N more details" disclosures start. */
+.section-head {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 24px;
+  margin-bottom: 24px;
+}
+.section-head .section-title { margin-bottom: 0; }
 .toggle-all {
-  margin-top: 14px;
   appearance: none;
+  display: inline-flex; align-items: center; gap: 9px;
   font: 500 var(--fs-small)/1 var(--sans);
   color: var(--accent-ink);
-  background: var(--accent-wash);
+  background: none;
   border: 0;
-  border-radius: 999px;
-  padding: 9px 14px;
+  padding: 6px 0;
   cursor: pointer;
-  transition: background-color .2s ease-out;
+  transition: color .2s ease-out;
 }
-.toggle-all:hover { background: color-mix(in srgb, var(--accent-wash) 70%, var(--accent) 12%); }
+/* Double chevron (the entry disclosures use a single one): it opens them all */
+.toggle-all svg {
+  width: 11px; height: 11px; flex: none;
+  transition: transform .25s cubic-bezier(.2, .8, .2, 1);
+}
+.toggle-all[aria-pressed="true"] svg { transform: rotate(180deg); }
+.toggle-all:hover { color: var(--ink); }
+.toggle-all:focus-visible { outline-offset: 4px; }
 .toggle-all .when-open { display: none; }
 .toggle-all[aria-pressed="true"] .when-open { display: inline; }
 .toggle-all[aria-pressed="true"] .when-closed { display: none; }
@@ -379,7 +392,7 @@ html { scrollbar-color: var(--rule-strong) transparent; }
   left: 2px;
   top: .7em;
   width: 7px;
-  height: 1.5px;
+  height: 2px; /* whole pixels: a 1.5px dash renders 1 or 2px depending on its line */
   background: var(--accent);
 }
 
@@ -1053,9 +1066,6 @@ a { text-decoration: none; }
           <li><a href="#skills">Skills</a></li>
           <li><a href="#community">Community</a></li>
         </ol>
-        <button type="button" class="toggle-all" data-toggle-all aria-pressed="false">
-          <span class="when-closed">Expand all details</span><span class="when-open">Collapse all details</span>
-        </button>
       </nav>
 
       <section class="rail-block side-facts">
@@ -1358,7 +1368,13 @@ a { text-decoration: none; }
     </section>
 
     <section class="block" id="missions">
-      <h2 class="section-title">Projects &amp; products</h2>
+      <div class="section-head">
+        <h2 class="section-title">Projects &amp; products</h2>
+        <button type="button" class="toggle-all" data-toggle-all aria-pressed="false">
+          <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 2.5 6 6l3.5-3.5M2.5 6.5 6 10l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="when-closed">Expand all details</span><span class="when-open">Collapse all details</span>
+        </button>
+      </div>
       <article class="entry kind-mission" id="mission-ai-factory-dentalsoft">
         <div class="entry-when">
           <span class="when-range num">Oct 2026 - Present</span>
@@ -1834,6 +1850,7 @@ a { text-decoration: none; }
 
   </main>
 </div>
+
 <script>(function () {
   var details = Array.prototype.slice.call(document.querySelectorAll('details.more'));
   var toggle = document.querySelector('[data-toggle-all]');
