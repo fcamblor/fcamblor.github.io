@@ -4,7 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Frédéric Camblor · Resume</title>
+  <meta name="author" content="Frédéric Camblor">
   <meta name="description" content="Lead AI Engineer · AI-powered tooling, Agentic workflows &amp; Product Engineering">
+  <meta name="keywords" content="Agentic workflows, Harness engineering, Context engineering, AI code reviews, Coding assistant benchmarking, Parallel agents (worktrees), MCP, RAG (pgvector), Vision AI &amp; structured output, LLM benchmarking &amp; observability, Fullstack architecture, Hexagonal architecture, Event-driven systems, Monorepo strategies, Design to cost, Product ownership, UX design, Developer enablement, CI&#x2F;CD, Engineering communities, Mentoring, Training design, Technical leadership, TypeScript, JavaScript, Node.js, Angular, Vue3, React Native, Java, Kotlin, Spring Boot, SQL, Firestore, Kafka, Docker, Git, Claude Code, Codex, Cursor, Expo &#x2F; EAS, PWA, Apache Cordova, Google Cloud, Firebase, Microsoft Azure, AWS, Kubernetes, GitHub Actions, Bitrise, Sentry">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Frédéric Camblor","jobTitle":"Lead AI Engineer","email":"mailto:fred@camblor.fr","url":"https://fcamblor.github.io/resume.html","address":{"@type":"PostalAddress","addressLocality":"Villenave d'Ornon (Bordeaux)","addressCountry":"FR"},"sameAs":["https://github.com/fcamblor","https://bsky.app/profile/fred.camblor.fr","https://www.linkedin.com/in/frederic-camblor/","https://x.com/fcamblor"],"knowsAbout":["Agentic workflows","Harness engineering","Context engineering","AI code reviews","Coding assistant benchmarking","Parallel agents (worktrees)","MCP","RAG (pgvector)","Vision AI & structured output","LLM benchmarking & observability","Fullstack architecture","Hexagonal architecture","Event-driven systems","Monorepo strategies","Design to cost","Product ownership","UX design","Developer enablement","CI/CD","Engineering communities","Mentoring","Training design","Technical leadership","TypeScript","JavaScript","Node.js","Angular","Vue3","React Native","Java","Kotlin","Spring Boot","SQL","Firestore","Kafka","Docker","Git","Claude Code","Codex","Cursor","Expo / EAS","PWA","Apache Cordova","Google Cloud","Firebase","Microsoft Azure","AWS","Kubernetes","GitHub Actions","Bitrise","Sentry"]}</script>
+  
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
@@ -460,6 +464,12 @@ html { scrollbar-color: var(--rule-strong) transparent; }
   border-radius: 4px;
   padding: 5px 8px;
 }
+/* Separator between chips: invisible, but keeps tags apart for text extraction (ATS, copy-paste) */
+.tag-sep {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip-path: inset(50%); white-space: pre;
+}
+.tags { position: relative; }
 .entry-links { margin-top: 14px; font-size: var(--fs-small); }
 .entry-links a + a::before { content: ", "; color: var(--muted); display: inline-block; text-decoration: none; margin-right: .3em; }
 
@@ -619,7 +629,7 @@ html { scrollbar-color: var(--rule-strong) transparent; }
 .skill-row dd { overflow-wrap: anywhere; }
 .content { min-width: 0; }
 </style>
-  <style media="print">@page { size: A4; margin: 13mm 14mm 15mm; }
+  <style media="print">@page { size: A4; margin: 13mm 14mm 12mm; }
 
 :root {
   --fs-body: 8.9pt;
@@ -678,7 +688,9 @@ a { text-decoration: none; }
 .intent .section-title { font-size: 11.5pt; margin-bottom: 2mm; }
 .intent-list { gap: 1.6mm; }
 .intent-list > li { padding-left: 3.6mm; }
-.intent-list > li::before { width: 1.4mm; height: 1.4mm; }
+/* Bullet markers use whole CSS pixels: Chrome snaps boxes to the pixel grid, so a 1.4mm
+   (5.3px) dot or a 1.5px dash comes out one pixel bigger or smaller depending on its line. */
+.intent-list > li::before { width: 5px; height: 5px; }
 .intent-list .sub { margin-top: 1.2mm; gap: .8mm; }
 .intent-list .sub li { font-size: var(--fs-body); }
 
@@ -700,7 +712,7 @@ a { text-decoration: none; }
 .entry-lead { margin-top: 1.5mm; max-width: none; }
 .highlights { margin-top: 1.6mm; gap: .7mm; }
 .highlights li { padding-left: 3.6mm; max-width: none; break-inside: avoid; }
-.highlights li::before { width: 1.6mm; }
+.highlights li::before { width: 6px; height: 2px; }
 .more { margin-top: 0; }
 .more > summary { display: none; }
 .more-body > .highlights:first-child { margin-top: .7mm; }
@@ -873,7 +885,125 @@ a { text-decoration: none; }
 .is-full .duo .entry-when { position: absolute; top: 3.4mm; text-align: right; margin-top: 0; }
 .is-full .duo .entry-title, .is-full .duo .entry-meta { padding-right: 42mm; }
 /* Long entries (CHEP) stay in one piece in the full PDF */
-.is-full .entry.is-long { break-inside: avoid; }</style>
+.is-full .entry.is-long { break-inside: avoid; }
+
+/* ---- ATS-friendly structure ----
+   Contact runs as one wrapped band (no side-by-side columns that text extractors interleave);
+   languages, education & certifications move to an end section in plain rows. */
+.rail-inner { display: block; }
+.rail-block.contact { display: flex; align-items: baseline; gap: 4mm; }
+.rail-block.contact .rail-title { margin: 0; flex: none; }
+.facts { display: flex; flex-wrap: wrap; gap: .8mm 5mm; }
+
+/* Negative tracking makes Chrome drop the space glyphs of headings in the PDF text layer
+   ("FrédéricCamblor"): keep default tracking on paper. */
+.name, .section-title, .entry-title, .pub-title { letter-spacing: normal; }
+
+/* Timeline rendered as an image in the full PDF */
+.glance-img { display: block; width: 100%; height: auto; margin-top: 2mm; }
+
+/* Experience: employer, then the projects run for it, slightly indented */
+.is-full #experience { break-before: page; padding-top: 0; }
+.is-full #education { padding-top: 3mm; }
+/* Chrome ignores break-after: avoid here: keep the heading with Tornade on a fresh page */
+.is-full #other-projects { break-before: page; padding-top: 0; }
+.is-full #education .section-title { margin-bottom: 1.5mm; }
+.is-full .glance .section-title { margin-bottom: 1mm; }
+.employer > .entry { border-top: 1px solid var(--rule-strong); }
+.employer:first-of-type > .entry { border-top: 0; }
+.employer > .entry .entry-title { font-size: 12pt; }
+.employer-projects { margin-left: 4mm; padding-left: 3.5mm; border-left: 1.5px solid var(--rule); }
+.employer-projects .entry-title { font-size: 10.5pt; }
+.is-condensed .employer > .entry { padding-bottom: 1mm; }
+.is-condensed .employer > .entry .entry-title { font-size: 11pt; }
+.is-condensed .employer-projects .entry-title { font-size: 10pt; }
+
+/* ---- Entry kinds share the timeline legend's code ----
+   Each title opens with the same bar its row has in the timeline (filled = employment or
+   client project, outlined = self-employed or own product, color = nature), so paper reads
+   like the chart. Markers are empty pseudo-elements: nothing leaks into the text layer. */
+.entry { --kc: var(--ink); --kt: var(--ink); }
+.entry.kind-mission, .entry.kind-product, .entry.kind-selfware { --kc: var(--accent); --kt: var(--accent-ink); }
+.entry.kind-training { --kc: #9fc7c0; --kt: var(--accent-ink); }
+.entry.kind-volunteer { --kc: var(--community); --kt: #5e5233; }
+.entry-title { color: var(--kt); }
+.entry-title::before {
+  content: ""; display: inline-block; vertical-align: .18em;
+  width: 3.4mm; height: 1.5mm; margin-right: 2mm; border-radius: .4mm;
+  background: var(--kc);
+}
+.entry.kind-self-employed .entry-title::before,
+.entry.kind-product .entry-title::before,
+.entry.kind-selfware .entry-title::before { background: #fff; box-shadow: inset 0 0 0 .3mm var(--kc); }
+
+/* Employers: a quiet ink-tinted band, so each company reads as a chapter opener */
+.employer { margin-top: 2.5mm; }
+.employer:first-of-type { margin-top: 0; }
+.employer > .entry,
+.employer:first-of-type > .entry {
+  border-top: 0; border-radius: 1.6mm;
+  background: var(--paper-sunk);
+  padding: 2.4mm 3.2mm 2.6mm;
+}
+.employer > .entry .entry-when { right: 3.2mm; top: 2.6mm; }
+.employer > .entry .entry-meta { color: var(--ink-2); }
+.employer > .entry .entry-title::before { width: 4.2mm; height: 1.8mm; }
+/* Explicit colors only: the Chrome bundled with resume-cli (m107) ignores color-mix(). */
+.employer-projects { border-left: 1px solid #a9cfc8; margin-left: 3.2mm; padding-left: 4mm; }
+.employer-projects > .entry:first-child { border-top: 0; }
+
+/* Skill chips: real chips again, tinted with their entry's kind. The text and its " · "
+   separator stay plain text, so extraction still reads "Kotlin · Angular · ...". */
+.entry { --chip-bg: #f2f3ef; --chip-line: #dcded8; --chip-ink: var(--ink-2); }
+.entry.kind-mission, .entry.kind-product, .entry.kind-selfware, .entry.kind-training {
+  --chip-bg: #e6f1ee; --chip-line: #bcd9d3; --chip-ink: #0a524a;
+}
+.entry.kind-volunteer { --chip-bg: #f3efe4; --chip-line: #ddd3bb; --chip-ink: #5e5233; }
+.employer > .entry { --chip-bg: #fff; }
+.tags .tag {
+  font: 500 6.9pt/1 var(--sans);
+  color: var(--chip-ink);
+  background: var(--chip-bg);
+  box-shadow: inset 0 0 0 .22mm var(--chip-line);
+  border-radius: 1mm;
+  padding: .75mm 1.6mm .8mm;
+}
+.tags .tag-sep { font-size: 4.5pt; color: var(--chip-line); padding: 0 .45mm; }
+/* Condensed: same chips, slimmer, to keep the 2-page budget */
+.is-condensed .tags .tag { font-size: 6.5pt; padding: .45mm 1.3mm .5mm; }
+.is-condensed .tags { margin-top: .8mm; gap: .8mm 0; }
+.is-condensed .employer > .entry,
+.is-condensed .employer:first-of-type > .entry { padding: 1.8mm 3mm 2mm; }
+.is-condensed .employer > .entry .entry-when { top: 2mm; }
+
+/* Section titles: a short accent rule under the heading anchors each part */
+.section-title { color: var(--ink); }
+.content > .block > .section-title::before,
+.content > #education > .section-title::before {
+  content: ""; display: block; width: 9mm; height: .6mm; margin-bottom: 1.6mm;
+  border-radius: .3mm; background: var(--accent);
+}
+
+/* Education, languages & certifications: one row each */
+.fact-rows { display: grid; gap: .8mm; }
+.fact-rows > div { display: grid; grid-template-columns: 44mm minmax(0, 1fr); column-gap: 5mm; padding: .6mm 0; break-inside: avoid; }
+.fact-rows dt { font-weight: 600; font-size: var(--fs-small); }
+.fact-rows dd { margin: 0; font-size: var(--fs-small); color: var(--ink-2); }
+.fact-item + .fact-item::before { content: " · "; color: var(--rule-strong); }
+#education { break-inside: avoid; }
+
+/* Chip separator: Chrome drops clipped or transparent text from the PDF, so on paper it is a
+   discreet visible dot replacing the flex gap. */
+.tags { gap: 1.2mm 0; align-items: center; }
+.tag-sep { position: static; width: auto; height: auto; overflow: visible; clip-path: none; color: var(--rule-strong); font-size: 6pt; }
+
+/* Condensed: community entries side by side, no interests row */
+.is-condensed #community { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 6mm; }
+.is-condensed #community .section-title { grid-column: 1 / -1; }
+.is-condensed #community .entry-title, .is-condensed #community .entry-meta { padding-right: 0; }
+.is-condensed #community .entry-when { position: static; text-align: left; margin-bottom: .3mm; }
+.is-condensed .fact-interests { display: none; }
+</style>
 </head>
 <body class="is-screen">
 <div class="page">
@@ -892,11 +1022,11 @@ a { text-decoration: none; }
   <aside class="rail" aria-label="Contact and key facts">
     <div class="rail-inner">
       <section class="rail-block downloads" aria-label="Download as PDF">
-        <a class="dl dl-primary" href="resume.pdf" download="Frederic-Camblor-Resume.pdf" target="_blank" rel="noopener">
+        <a class="dl dl-primary" href="resume.pdf" download="Frederic-Camblor-Lead-AI-Engineer.pdf" target="_blank" rel="noopener">
           <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8m0 0L4.5 6.5M8 10l3.5-3.5M3 13h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
           <span>Download PDF<small>Full, all details</small></span>
         </a>
-        <a class="dl" href="resume-condensed.pdf" download="Frederic-Camblor-Resume-2-pages.pdf" target="_blank" rel="noopener">
+        <a class="dl" href="resume-condensed.pdf" download="Frederic-Camblor-Lead-AI-Engineer-2-pages.pdf" target="_blank" rel="noopener">
           <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8m0 0L4.5 6.5M8 10l3.5-3.5M3 13h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
           <span>2-page PDF<small>Condensed</small></span>
         </a>
@@ -905,7 +1035,7 @@ a { text-decoration: none; }
         <h2 class="rail-title">Contact</h2>
         <dl class="facts">
           <div><dt>Email</dt><dd><a href="mailto:fred@camblor.fr">fred@camblor.fr</a></dd></div>
-          <div><dt>Phone</dt><dd><a href="tel:+33636007081" class="num">(+33)6 36 00 70 81</a></dd></div>
+          <div><dt>Phone</dt><dd><a href="tel:+33636007081" class="num">+33 6 36 00 70 81</a></dd></div>
           <div><dt>Based in</dt><dd>Villenave d&#39;Ornon (Bordeaux), France</dd></div>
           
           <div><dt>GitHub</dt><dd><a href="https:&#x2F;&#x2F;github.com&#x2F;fcamblor" target="_blank" rel="noopener">fcamblor</a></dd></div><div><dt>Bluesky</dt><dd><a href="https:&#x2F;&#x2F;bsky.app&#x2F;profile&#x2F;fred.camblor.fr" target="_blank" rel="noopener">fred.camblor.fr</a></dd></div><div><dt>LinkedIn</dt><dd><a href="https:&#x2F;&#x2F;www.linkedin.com&#x2F;in&#x2F;frederic-camblor&#x2F;" target="_blank" rel="noopener">frederic-camblor</a></dd></div><div><dt>X</dt><dd><a href="https:&#x2F;&#x2F;x.com&#x2F;fcamblor" target="_blank" rel="noopener">@fcamblor</a></dd></div>
@@ -1014,7 +1144,7 @@ a { text-decoration: none; }
               <span class="gantt-pop" style="--l:26.28%;--w:73.35%" aria-hidden="true">
                 <span class="pop-type"><span class="swatch type-employee"></span>Employee</span>
                 <span class="pop-title">4SH</span>
-                <span class="pop-role">Senior Software Engineer</span>
+                <span class="pop-role">Senior Software Engineer &amp; Tech Lead</span>
                 <span class="pop-when num">Jul 2011 - Present<span class="pop-dur">15.5 yrs</span></span>
               </span>
             </span>
@@ -1229,7 +1359,7 @@ a { text-decoration: none; }
 
     <section class="block" id="missions">
       <h2 class="section-title">Projects &amp; products</h2>
-      <article class="entry" id="mission-ai-factory-dentalsoft">
+      <article class="entry kind-mission" id="mission-ai-factory-dentalsoft">
         <div class="entry-when">
           <span class="when-range num">Oct 2026 - Present</span>
           <span class="when-dur num">2 mo</span>
@@ -1247,10 +1377,11 @@ a { text-decoration: none; }
               
             </div>
           </details>
-          <p class="tags"><span class="tag">AI Factory</span><span class="tag">SDLC</span><span class="tag">Claude Code</span><span class="tag">AI harness</span><span class="tag">Agentic workflows</span></p>
+          
+          <p class="tags"><span class="tag">AI Factory</span><span class="tag-sep"> · </span><span class="tag">SDLC</span><span class="tag-sep"> · </span><span class="tag">Claude Code</span><span class="tag-sep"> · </span><span class="tag">AI harness</span><span class="tag-sep"> · </span><span class="tag">Agentic workflows</span></p>
         </div>
       </article>
-      <article class="entry" id="mission-tornade">
+      <article class="entry kind-selfware" id="mission-tornade">
         <div class="entry-when">
           <span class="when-range num">Oct 2026 - Present</span>
           <span class="when-dur num">2 mo</span>
@@ -1268,10 +1399,11 @@ a { text-decoration: none; }
               
             </div>
           </details>
-          <p class="tags"><span class="tag">Rust</span><span class="tag">TypeScript</span><span class="tag">Agentic engineering</span><span class="tag">AI DevEx</span></p>
+          
+          <p class="tags"><span class="tag">Rust</span><span class="tag-sep"> · </span><span class="tag">TypeScript</span><span class="tag-sep"> · </span><span class="tag">Agentic engineering</span><span class="tag-sep"> · </span><span class="tag">AI DevEx</span><span class="tag-sep"> · </span><span class="tag">OpenAI API</span><span class="tag-sep"> · </span><span class="tag">Anthropic API</span><span class="tag-sep"> · </span><span class="tag">OpenCode API</span><span class="tag-sep"> · </span><span class="tag">Gemini API</span><span class="tag-sep"> · </span><span class="tag">ACP (Agent Client Protocol)</span></p>
         </div>
       </article>
-      <article class="entry" id="mission-jarvis-ecomicro">
+      <article class="entry kind-mission" id="mission-jarvis-ecomicro">
         <div class="entry-when">
           <span class="when-range num">Feb 2026 - Oct 2026</span>
           <span class="when-dur num">8 mo</span>
@@ -1289,10 +1421,11 @@ a { text-decoration: none; }
               
             </div>
           </details>
-          <p class="tags"><span class="tag">Kotlin</span><span class="tag">Angular</span><span class="tag">Hexagonal Architecture</span><span class="tag">Claude Code</span><span class="tag">AI harness</span><span class="tag">AI-Assisted Code Reviews</span><span class="tag">TypeScript</span><span class="tag">Rust</span><span class="tag">Svelte</span></p>
+          
+          <p class="tags"><span class="tag">Kotlin</span><span class="tag-sep"> · </span><span class="tag">Angular</span><span class="tag-sep"> · </span><span class="tag">Hexagonal Architecture</span><span class="tag-sep"> · </span><span class="tag">Claude Code</span><span class="tag-sep"> · </span><span class="tag">AI harness</span><span class="tag-sep"> · </span><span class="tag">AI-Assisted Code Reviews</span><span class="tag-sep"> · </span><span class="tag">TypeScript</span><span class="tag-sep"> · </span><span class="tag">Rust</span><span class="tag-sep"> · </span><span class="tag">Svelte</span></p>
         </div>
       </article>
-      <article class="entry" id="mission-ai-powered-developer-experience-program-betclic">
+      <article class="entry kind-mission" id="mission-ai-powered-developer-experience-program-betclic">
         <div class="entry-when">
           <span class="when-range num">Sep 2025 - Jan 2026</span>
           <span class="when-dur num">4 mo</span>
@@ -1310,10 +1443,11 @@ a { text-decoration: none; }
               
             </div>
           </details>
-          <p class="tags"><span class="tag">DevX</span><span class="tag">AI</span><span class="tag">MCP</span><span class="tag">AI Rules</span></p>
+          
+          <p class="tags"><span class="tag">DevX</span><span class="tag-sep"> · </span><span class="tag">AI</span><span class="tag-sep"> · </span><span class="tag">MCP</span><span class="tag-sep"> · </span><span class="tag">AI Rules</span></p>
         </div>
       </article>
-      <article class="entry" id="mission-ai-poc-beclm">
+      <article class="entry kind-mission" id="mission-ai-poc-beclm">
         <div class="entry-when">
           <span class="when-range num">Nov 2024 - Feb 2025</span>
           <span class="when-dur num">3 mo</span>
@@ -1331,10 +1465,11 @@ a { text-decoration: none; }
               
             </div>
           </details>
-          <p class="tags"><span class="tag">LLM</span><span class="tag">Vision AI</span><span class="tag">Structured Output</span><span class="tag">RAG</span><span class="tag">Embeddings</span><span class="tag">pgvector</span><span class="tag">LangChain</span><span class="tag">LangSmith</span><span class="tag">LlamaParse</span><span class="tag">GCP</span><span class="tag">Vue3</span></p>
+          
+          <p class="tags"><span class="tag">LLM</span><span class="tag-sep"> · </span><span class="tag">Vision AI</span><span class="tag-sep"> · </span><span class="tag">Structured Output</span><span class="tag-sep"> · </span><span class="tag">RAG</span><span class="tag-sep"> · </span><span class="tag">Embeddings</span><span class="tag-sep"> · </span><span class="tag">pgvector</span><span class="tag-sep"> · </span><span class="tag">LangChain</span><span class="tag-sep"> · </span><span class="tag">LangSmith</span><span class="tag-sep"> · </span><span class="tag">LlamaParse</span><span class="tag-sep"> · </span><span class="tag">GCP</span><span class="tag-sep"> · </span><span class="tag">Vue3</span></p>
         </div>
       </article>
-      <article class="entry" id="mission-marguerite-mobile">
+      <article class="entry kind-mission" id="mission-marguerite-mobile">
         <div class="entry-when">
           <span class="when-range num">Mar 2024 - Jun 2025</span>
           <span class="when-dur num">1.5 yr</span>
@@ -1352,10 +1487,11 @@ a { text-decoration: none; }
               
             </div>
           </details>
-          <p class="tags"><span class="tag">React Native</span><span class="tag">Expo</span><span class="tag">EAS</span><span class="tag">Realm Database</span><span class="tag">Zustand</span></p>
+          
+          <p class="tags"><span class="tag">React Native</span><span class="tag-sep"> · </span><span class="tag">Expo</span><span class="tag-sep"> · </span><span class="tag">EAS</span><span class="tag-sep"> · </span><span class="tag">Realm Database</span><span class="tag-sep"> · </span><span class="tag">Zustand</span></p>
         </div>
       </article>
-      <article class="entry" id="mission-training-materials-designer-and-trainer-at-4sh-learning">
+      <article class="entry kind-training" id="mission-training-materials-designer-and-trainer-at-4sh-learning">
         <div class="entry-when">
           <span class="when-range num">Nov 2023 - Present</span>
           <span class="when-dur num">3 yrs</span>
@@ -1373,10 +1509,11 @@ a { text-decoration: none; }
               
             </div>
           </details>
-          <p class="tags"><span class="tag">TypeScript</span><span class="tag">JavaScript</span><span class="tag">Angular</span><span class="tag">Git</span><span class="tag">Training Design</span><span class="tag">Curriculum Development</span><span class="tag">Technical Documentation</span></p>
+          
+          <p class="tags"><span class="tag">TypeScript</span><span class="tag-sep"> · </span><span class="tag">JavaScript</span><span class="tag-sep"> · </span><span class="tag">Angular</span><span class="tag-sep"> · </span><span class="tag">Git</span><span class="tag-sep"> · </span><span class="tag">Training Design</span><span class="tag-sep"> · </span><span class="tag">Curriculum Development</span><span class="tag-sep"> · </span><span class="tag">Technical Documentation</span></p>
         </div>
       </article>
-      <article class="entry" id="mission-voxxrin-3">
+      <article class="entry kind-product" id="mission-voxxrin-3">
         <div class="entry-when">
           <span class="when-range num">Apr 2023 - Present</span>
           <span class="when-dur num">3.5 yrs</span>
@@ -1394,10 +1531,11 @@ a { text-decoration: none; }
               
             </div>
           </details>
-          <p class="tags"><span class="tag">Google Firestore</span><span class="tag">Vue3</span><span class="tag">Typescript</span><span class="tag">Communication</span><span class="tag">Product Management</span><span class="tag">Marketing Strategy</span></p>
+          
+          <p class="tags"><span class="tag">Google Firestore</span><span class="tag-sep"> · </span><span class="tag">Vue3</span><span class="tag-sep"> · </span><span class="tag">Typescript</span><span class="tag-sep"> · </span><span class="tag">Communication</span><span class="tag-sep"> · </span><span class="tag">Product Management</span><span class="tag-sep"> · </span><span class="tag">Marketing Strategy</span></p>
         </div>
       </article>
-      <article class="entry" id="mission-vitemadose">
+      <article class="entry kind-volunteer" id="mission-vitemadose">
         <div class="entry-when">
           <span class="when-range num">Apr 2021 - Apr 2023</span>
           <span class="when-dur num">2 yrs</span>
@@ -1415,10 +1553,11 @@ a { text-decoration: none; }
               
             </div>
           </details>
-          <p class="tags"><span class="tag">Vite</span><span class="tag">Lit-Element</span><span class="tag">Architecture</span><span class="tag">Typescript</span><span class="tag">Consensus Building</span><span class="tag">Open-Source Development</span></p>
+          
+          <p class="tags"><span class="tag">Vite</span><span class="tag-sep"> · </span><span class="tag">Lit-Element</span><span class="tag-sep"> · </span><span class="tag">Architecture</span><span class="tag-sep"> · </span><span class="tag">Typescript</span><span class="tag-sep"> · </span><span class="tag">Consensus Building</span><span class="tag-sep"> · </span><span class="tag">Open-Source Development</span></p>
         </div>
       </article>
-      <article class="entry is-long" id="mission-chep-carrier-management-suite">
+      <article class="entry kind-mission is-long" id="mission-chep-carrier-management-suite">
         <div class="entry-when">
           <span class="when-range num">Jan 2014 - Nov 2023</span>
           <span class="when-dur num">10 yrs</span>
@@ -1436,10 +1575,11 @@ a { text-decoration: none; }
               
             </div>
           </details>
-          <p class="tags"><span class="tag">TypeScript</span><span class="tag">Java</span><span class="tag">Spring Boot</span><span class="tag">Angular</span><span class="tag">Apache Cordova</span><span class="tag">BackboneJS</span><span class="tag">Kafka</span><span class="tag">JPA</span><span class="tag">Mapstruct</span><span class="tag">Firebase</span><span class="tag">Google Cloud Build</span><span class="tag">Bitrise</span><span class="tag">Microsoft Azure</span></p>
+          
+          <p class="tags"><span class="tag">TypeScript</span><span class="tag-sep"> · </span><span class="tag">Java</span><span class="tag-sep"> · </span><span class="tag">Spring Boot</span><span class="tag-sep"> · </span><span class="tag">Angular</span><span class="tag-sep"> · </span><span class="tag">Apache Cordova</span><span class="tag-sep"> · </span><span class="tag">BackboneJS</span><span class="tag-sep"> · </span><span class="tag">Kafka</span><span class="tag-sep"> · </span><span class="tag">JPA</span><span class="tag-sep"> · </span><span class="tag">Mapstruct</span><span class="tag-sep"> · </span><span class="tag">Firebase</span><span class="tag-sep"> · </span><span class="tag">Google Cloud Build</span><span class="tag-sep"> · </span><span class="tag">Bitrise</span><span class="tag-sep"> · </span><span class="tag">Microsoft Azure</span></p>
         </div>
       </article>
-      <article class="entry" id="mission-cinatis">
+      <article class="entry kind-mission" id="mission-cinatis">
         <div class="entry-when">
           <span class="when-range num">Oct 2011 - Apr 2020</span>
           <span class="when-dur num">8.5 yrs</span>
@@ -1449,7 +1589,8 @@ a { text-decoration: none; }
           <p class="entry-meta">Tech Lead<span class="sep">·</span>4SH</p>
           <p class="entry-lead">Web platform managing logistics flows, pooling freight transport between shippers and consignees.</p>
           <ul class="highlights"><li><strong>Team leading</strong> and project management</li><li><strong>Designed and implemented</strong> the project architecture</li><li>Single page desktop web app on a Spring MVC / MyBatis backend with Activiti workflows</li></ul>
-          <p class="tags"><span class="tag">Spring MVC</span><span class="tag">MyBatis</span><span class="tag">Activiti</span><span class="tag">Maven</span><span class="tag">BackboneJS</span><span class="tag">SPA</span></p>
+          
+          <p class="tags"><span class="tag">Spring MVC</span><span class="tag-sep"> · </span><span class="tag">MyBatis</span><span class="tag-sep"> · </span><span class="tag">Activiti</span><span class="tag-sep"> · </span><span class="tag">Maven</span><span class="tag-sep"> · </span><span class="tag">BackboneJS</span><span class="tag-sep"> · </span><span class="tag">SPA</span></p>
         </div>
       </article>
     </section>
@@ -1457,7 +1598,7 @@ a { text-decoration: none; }
     <div class="duo">
     <section class="block" id="employment">
       <h2 class="section-title">Employment</h2>
-      <article class="entry" id="work-devxweb-sasu">
+      <article class="entry kind-self-employed" id="work-devxweb-sasu">
         <div class="entry-when">
           <span class="when-range num">Dec 2023 - Present</span>
           <span class="when-dur num">3 yrs</span>
@@ -1476,16 +1617,17 @@ a { text-decoration: none; }
             </div>
           </details>
           <p class="entry-links"><span class="muted">Projects:</span> <a href="#mission-voxxrin-3">Voxxrin 3</a></p>
+          
         </div>
       </article>
-      <article class="entry is-long" id="work-4sh">
+      <article class="entry kind-employee is-long" id="work-4sh">
         <div class="entry-when">
           <span class="when-range num">Jul 2011 - Present</span>
           <span class="when-dur num">15.5 yrs</span>
         </div>
         <div class="entry-body">
           <h3 class="entry-title">4SH</h3>
-          <p class="entry-meta">Senior Software Engineer<span class="sep">·</span><a href="https:&#x2F;&#x2F;www.4sh.fr" target="_blank" rel="noopener">4sh.fr</a></p>
+          <p class="entry-meta">Senior Software Engineer &amp; Tech Lead<span class="sep">·</span><a href="https:&#x2F;&#x2F;www.4sh.fr" target="_blank" rel="noopener">4sh.fr</a></p>
           <p class="entry-lead">I had the opportunity to accompany 4SH in its growth, from a small team of about ten people to more than 100 employees spread across several agencies. This evolution involved rethinking our practices, tools, and organization in order to grow without losing sight of our founding values. I am proud to have contributed to this transformation, which today enables 4SH to design and deliver high-impact digital products.</p>
           <ul class="highlights"><li>Company scaled <strong>from 10 to 110+ employees</strong></li><li><strong>Tech leader</strong> on various projects of teams from 2 to 20</li><li>Worked for customers in <strong>Logistics</strong> (Cinatis, CHEP), <strong>Real Estate</strong> (Naxos) and <strong>Circular Economy</strong> (Ecomicro)</li></ul>
           <details class="more">
@@ -1497,9 +1639,10 @@ a { text-decoration: none; }
             </div>
           </details>
           <p class="entry-links"><span class="muted">Projects:</span> <a href="#mission-ai-factory-dentalsoft">AI Factory @ Dentalsoft</a><a href="#mission-jarvis-ecomicro">Jarvis @ Ecomicro</a><a href="#mission-ai-poc-beclm">AI PoC @ BeCLM</a><a href="#mission-marguerite-mobile">Marguerite Mobile</a><a href="#mission-training-materials-designer-and-trainer-at-4sh-learning">Training Materials Designer and Trainer at 4SH Learning</a><a href="#mission-chep-carrier-management-suite">CHEP Carrier Management Suite</a><a href="#mission-cinatis">Cinatis</a></p>
+          
         </div>
       </article>
-      <article class="entry" id="work-sqli">
+      <article class="entry kind-employee" id="work-sqli">
         <div class="entry-when">
           <span class="when-range num">Oct 2006 - Jul 2011</span>
           <span class="when-dur num">5 yrs</span>
@@ -1510,13 +1653,16 @@ a { text-decoration: none; }
           <p class="entry-lead">Participation in pre-sales and then in the launch of the Bordeaux Service Center, which increased the Bordeaux agency&#39;s workforce from 15 people when I arrived in 2006 to more than 75 people when I left in 2011. Support for teams at the Bordeaux Service Center, particularly on projects for La Banque Postale.</p>
           <ul class="highlights"><li>One of the <strong>tech leads of the Service Center</strong>, contributing to its creation</li><li>Worked for La Banque Postale, Bordeaux Metropole, Lectra</li><li><strong>Trainer</strong> on multiple courses: Maven, Java, J2EE, Git, Liferay</li></ul>
           
+          
         </div>
       </article>
     </section>
 
+
+
     <section class="block" id="community">
       <h2 class="section-title">Community</h2>
-      <article class="entry" id="community-devoxx-france">
+      <article class="entry kind-volunteer" id="community-devoxx-france">
         <div class="entry-when">
           <span class="when-range num">Dec 2019 - Present</span>
           <span class="when-dur num">7 yrs</span>
@@ -1530,11 +1676,15 @@ a { text-decoration: none; }
             <summary><span class="more-open">2 more details</span><span class="more-close">Hide details</span></summary>
             <div class="more-body">
               <ul class="highlights"><li>Provided feedback and <strong>improvements to the CFP platform</strong> to enhance user experience</li><li>Contributed to the continuous evolution of conference content and submission processes</li></ul>
+              
+              
             </div>
           </details>
+          
+          
         </div>
       </article>
-      <article class="entry" id="community-bdx-i-o-association">
+      <article class="entry kind-volunteer" id="community-bdx-i-o-association">
         <div class="entry-when">
           <span class="when-range num">Nov 2013 - Dec 2016</span>
           <span class="when-dur num">3 yrs</span>
@@ -1548,11 +1698,15 @@ a { text-decoration: none; }
             <summary><span class="more-open">2 more details</span><span class="more-close">Hide details</span></summary>
             <div class="more-body">
               <ul class="highlights"><li>Facilitated video recording, livestreaming, ticketing, spatial organization, and attendee catering</li><li>Built <strong>long-term engagement</strong> with attendees and corporate partners, enabling growth to 800+ attendees at the Bordeaux Convention Center</li></ul>
+              
+              
             </div>
           </details>
+          
+          
         </div>
       </article>
-      <article class="entry" id="community-bordeaux-jug">
+      <article class="entry kind-volunteer" id="community-bordeaux-jug">
         <div class="entry-when">
           <span class="when-range num">Jan 2012 - Dec 2014</span>
           <span class="when-dur num">3 yrs</span>
@@ -1562,10 +1716,13 @@ a { text-decoration: none; }
           <p class="entry-meta">Bordeaux Java User Group leader</p>
           <p class="entry-lead">Led the Bordeaux Java User Group.</p>
           
+          
+          
         </div>
       </article>
     </section>
     </div>
+
 
 
     <section class="block" id="talks">
