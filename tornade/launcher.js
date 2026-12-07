@@ -405,6 +405,13 @@ async function main() {
     $('paste-toggle').setAttribute('aria-expanded', String(open));
     if (open) $('paste-input').focus();
   };
+  // Installed app (home screen): a scanned QR code opens the browser, not this app, so pasting
+  // a link is the only way in. Show the field at once instead of behind the toggle.
+  if (matchMedia('(display-mode: standalone)').matches || navigator.standalone) {
+    $('paste').classList.add('open');
+    $('paste-toggle').hidden = true;
+    document.querySelector('[data-t="welcome_body"]').textContent = t('welcome_body_installed');
+  }
   $('paste').onsubmit = (e) => {
     e.preventDefault();
     const id = acceptLink($('paste-input').value.trim());
