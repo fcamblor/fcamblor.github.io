@@ -2,6 +2,18 @@
   "schema": 1,
   "releases": [
     {
+      "version": "0.1.2",
+      "date": "2026-12-11",
+      "notes": "### Features\n\n- **diagnostics** log by theme and zip logs for bug reports (0581375a)\n- **chat** hide the workflow discussion button for now (a501d835)\n- **release** publish the app zip through the Homebrew tap (9e54e31c)\n\n### Fixes\n\n- **onboarding** keep the header clear of macOS window controls (db9207d7)\n- **agents** accept the Claude Code bundled with Claude Desktop (63f3f5d9)\n- **agents** run the CLIs with the environment of the user's shell (62c3bf09)\n- **release** allow the GitHub release step to be retried alone (b89f91f9)",
+      "artifacts": {
+        "macos-aarch64": {
+          "url": "https://github.com/fcamblor/homebrew-tap/releases/download/tornade-v0.1.2/Tornade_v0.1.2_macos-arm64.app.zip",
+          "sha256": "b57e31fabaa9d09b43ae350d723027c0f8094b002e830761cbf03812c774ded1",
+          "size": 37513758
+        }
+      }
+    },
+    {
       "version": "0.1.1",
       "date": "2026-12-11",
       "notes": "### Fixes\n\n- **desktop** sign the app bundle so downloaded copies are not damaged (6b64fb67)\n- **release** stop publish from failing on temp dir cleanup (37347461)",
