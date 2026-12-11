@@ -2,6 +2,18 @@
   "schema": 1,
   "releases": [
     {
+      "version": "0.1.1",
+      "date": "2026-12-11",
+      "notes": "### Fixes\n\n- **desktop** sign the app bundle so downloaded copies are not damaged (6b64fb67)\n- **release** stop publish from failing on temp dir cleanup (37347461)",
+      "artifacts": {
+        "macos-aarch64": {
+          "url": "https://fcamblor.github.io/tornade/releases/Tornade_v0.1.1_macos-arm64.app.zip",
+          "sha256": "c2b0573d5b37908a382ad16dbf7be7dd2434ebc322a6c708df3d10b3d0144bf0",
+          "size": 37262134
+        }
+      }
+    },
+    {
       "version": "0.1.0",
       "date": "2026-12-11",
       "notes": "Initial release.",
