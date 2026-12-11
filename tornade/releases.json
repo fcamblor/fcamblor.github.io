@@ -12,18 +12,6 @@
           "size": 37262134
         }
       }
-    },
-    {
-      "version": "0.1.0",
-      "date": "2026-12-11",
-      "notes": "Initial release.",
-      "artifacts": {
-        "macos-aarch64": {
-          "url": "https://fcamblor.github.io/tornade/releases/Tornade_v0.1.0_macos-arm64.app.zip",
-          "sha256": "4f94f6644e1650417f117c7ef3ad585dccb1a2e3d5d386b1544c67db9e675477",
-          "size": 37825875
-        }
-      }
     }
   ]
 }
