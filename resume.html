@@ -641,6 +641,65 @@ html { scrollbar-color: var(--rule-strong) transparent; }
 .skill-row { grid-template-columns: 150px minmax(0, 1fr); }
 .skill-row dd { overflow-wrap: anywhere; }
 .content { min-width: 0; }
+
+/* ---------- Responsive (screen only: the PDF export renders with print media) ---------- */
+@media screen and (max-width: 1180px) {
+  :root { --rail-w: 220px; --gap: 48px; }
+  .page { padding: 48px 32px 96px; }
+}
+
+/* Tablet & phone: one column, the rail moves under the masthead */
+@media screen and (max-width: 900px) {
+  :root { --gantt-label-w: 150px; --gantt-dur-w: 44px; }
+  .page {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "masthead" "rail" "content";
+    padding: 32px 20px 72px;
+  }
+  .masthead { padding-bottom: 28px; column-gap: 20px; }
+  .name { font-size: 42px; }
+  .lead { font-size: 20px; }
+  .rail-inner {
+    position: static;
+    padding-top: 28px;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 24px 32px;
+  }
+  .toc { display: none; } /* a sticky TOC makes no sense once stacked */
+  .intent-col:first-child .intent-list { grid-template-columns: 1fr; }
+  .intent-col:last-child .intent-list { columns: 1; }
+  .pubs, .skill-grid { grid-template-columns: minmax(0, 1fr); }
+  .section-title + .pubs .pub:nth-child(2) { border-top-color: var(--rule); }
+}
+
+@media screen and (max-width: 600px) {
+  :root { --fs-body: 15px; --gantt-label-w: 110px; --gantt-dur-w: 0px; }
+  .page { padding: 24px 16px 64px; }
+  .masthead { grid-template-columns: 1fr; row-gap: 16px; }
+  .portrait { width: 72px; height: 72px; margin-top: 0; }
+  .name { font-size: 34px; }
+  .label { font-size: 16px; }
+  .lead { font-size: 18px; }
+  #intent.intent { padding: 22px 18px 24px !important; margin-top: 28px; border-radius: 10px; }
+  .content > section { padding-top: 44px; }
+  .section-title { font-size: 23px; }
+  .section-head { flex-wrap: wrap; gap: 4px 16px; }
+  /* Entry dates go back under the title instead of floating on its right */
+  .entry-when { position: static; margin-bottom: 6px; flex-wrap: wrap; }
+  .entry-title, .entry-meta { padding-right: 0; }
+  .entry-title { font-size: 19px; }
+  .more > summary, .skill-line { margin-left: 0; }
+  .log { margin-left: 4px; }
+  .log li { grid-template-columns: 38px 1fr; }
+  .skill-row { grid-template-columns: minmax(0, 1fr); row-gap: 2px; }
+  /* Timeline: drop the duration column, the popover would overflow the viewport */
+  .gantt-dur, .gantt-pop { display: none; }
+  .gantt-row { grid-template-columns: var(--gantt-label-w) 1fr; }
+  .gantt-label { padding-right: 6px; }
+  .tick span { font-size: 10px; }
+  .tick:nth-child(even) span { display: none; }
+  .gantt-legend { margin-left: 0; }
+}
 </style>
   <style media="print">@page { size: A4; margin: 13mm 14mm 12mm; }
 
@@ -1137,8 +1196,8 @@ a { text-decoration: none; }
             <span class="gantt-label">DevXWeb (SASU)</span>
             <span class="gantt-dur num">3 yrs</span>
             <span class="gantt-track">
-              <span class="gantt-bar is-current" style="left:85.32%;width:14.31%"></span>
-              <span class="gantt-pop pop-end" style="--l:85.32%;--w:14.31%" aria-hidden="true">
+              <span class="gantt-bar is-current" style="left:85.32%;width:14.48%"></span>
+              <span class="gantt-pop pop-end" style="--l:85.32%;--w:14.48%" aria-hidden="true">
                 <span class="pop-type"><span class="swatch type-self-employed"></span>Self-employed</span>
                 <span class="pop-title">DevXWeb (SASU)</span>
                 <span class="pop-role">Founder &amp; Entrepreneur</span>
@@ -1150,8 +1209,8 @@ a { text-decoration: none; }
             <span class="gantt-label">4SH</span>
             <span class="gantt-dur num">15.5 yrs</span>
             <span class="gantt-track">
-              <span class="gantt-bar is-current" style="left:26.28%;width:73.35%"></span>
-              <span class="gantt-pop" style="--l:26.28%;--w:73.35%" aria-hidden="true">
+              <span class="gantt-bar is-current" style="left:26.28%;width:73.52%"></span>
+              <span class="gantt-pop" style="--l:26.28%;--w:73.52%" aria-hidden="true">
                 <span class="pop-type"><span class="swatch type-employee"></span>Employee</span>
                 <span class="pop-title">4SH</span>
                 <span class="pop-role">Senior Software Engineer &amp; Tech Lead</span>
@@ -1257,8 +1316,8 @@ a { text-decoration: none; }
             <span class="gantt-label">Course designer @ 4SH</span>
             <span class="gantt-dur num">3 yrs</span>
             <span class="gantt-track">
-              <span class="gantt-bar is-current" style="left:84.92%;width:14.71%"></span>
-              <span class="gantt-pop pop-end" style="--l:84.92%;--w:14.71%" aria-hidden="true">
+              <span class="gantt-bar is-current" style="left:84.92%;width:14.88%"></span>
+              <span class="gantt-pop pop-end" style="--l:84.92%;--w:14.88%" aria-hidden="true">
                 <span class="pop-type"><span class="swatch type-training"></span>Training</span>
                 <span class="pop-title">Training Materials Designer and Trainer at 4SH Learning</span>
                 <span class="pop-role">Training, Mentoring · 4SH</span>
@@ -1270,8 +1329,8 @@ a { text-decoration: none; }
             <span class="gantt-label">Voxxrin 3</span>
             <span class="gantt-dur num">3.5 yrs</span>
             <span class="gantt-track">
-              <span class="gantt-bar is-current" style="left:82.14%;width:17.49%"></span>
-              <span class="gantt-pop pop-end" style="--l:82.14%;--w:17.49%" aria-hidden="true">
+              <span class="gantt-bar is-current" style="left:82.14%;width:17.66%"></span>
+              <span class="gantt-pop pop-end" style="--l:82.14%;--w:17.66%" aria-hidden="true">
                 <span class="pop-type"><span class="swatch type-product"></span>Product</span>
                 <span class="pop-title">Voxxrin 3</span>
                 <span class="pop-role">Product Engineer · DevXWeb</span>
@@ -1325,8 +1384,8 @@ a { text-decoration: none; }
             <span class="gantt-label">Devoxx France</span>
             <span class="gantt-dur num">7 yrs</span>
             <span class="gantt-track">
-              <span class="gantt-bar is-current" style="left:66.27%;width:33.36%"></span>
-              <span class="gantt-pop pop-end" style="--l:66.27%;--w:33.36%" aria-hidden="true">
+              <span class="gantt-bar is-current" style="left:66.27%;width:33.53%"></span>
+              <span class="gantt-pop pop-end" style="--l:66.27%;--w:33.53%" aria-hidden="true">
                 <span class="pop-type"><span class="swatch type-volunteer"></span>Volunteer &amp; community</span>
                 <span class="pop-title">Devoxx France</span>
                 <span class="pop-role">Talks selection committee member (every year, Nov. to Jan.)</span>
