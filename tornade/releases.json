@@ -2,6 +2,18 @@
   "schema": 1,
   "releases": [
     {
+      "version": "0.2.0",
+      "date": "2026-12-16",
+      "notes": "### Highlights\n\n- **Finer permission reviews**: the judge now weighs the turn's context, and each request shows the steps of the command, what each one does and why the judge decided as it did.\n- **Models come from your account**: the model list is no longer hardcoded but read from the account selected, grouped by family. Older versions can be hidden in the settings.\n\n### Features\n\n- **permissions** give the judge the turn's context (80de7511)\n- **permissions** show the steps of every reviewed command (babe835f)\n- **permissions** lead each step with what it does (01fcbb8a)\n- **permissions** lead judge denials with their reason (8329e996)\n- **permissions** keep what the judge weighed on the request card (afa6a416)\n- **agents** pick models from the selected account, grouped by family (03a3d855)\n- **settings** list hidden models as chips and hide older versions (727df1ca)\n- **settings** let each device choose a light or dark theme (305e6e25)\n- **workspaces** pick the branch and upstream of a workspace (b9c818fc)\n- **chat** gauge context fill against a 200k or 400k budget (f0e384c6)\n- **review** stack focuses and show the rail pick as a chip (c17c5838)\n- **compare** step from hunk to hunk with F8 and Shift+F8 (bd201411)\n- **diagnostics** show how each CLI answered for its model list (39a063a0)\n- **tour** explain that notes can be addressed on the side (80b9514f)\n\n### Fixes\n\n- **agents** keep the turn running when agent or account changes (a3da71bb)\n- **agents** keep reading model lists when CLI output shifts (0a26489c)\n- **pr** keep the summary when GitHub cannot answer (6f309227)\n- **permissions** stop braces inside strings from cutting the review (a336c0a6)\n- **updates** let \"Plus tard\" hide the card once a download ends (018f6bd3)",
+      "artifacts": {
+        "macos-aarch64": {
+          "url": "https://github.com/fcamblor/homebrew-tap/releases/download/tornade-v0.2.0/Tornade_v0.2.0_macos-arm64.app.zip",
+          "sha256": "5010a7af424670145d0d5e57b6b8f0f5e1d78916443793302205a0b5a635f78e",
+          "size": 37749501
+        }
+      }
+    },
+    {
       "version": "0.1.3",
       "date": "2026-12-11",
       "notes": "### Features\n\n- **updates** check for new releases at every launch (50954ecd)",
