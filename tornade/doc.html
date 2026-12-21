@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <!-- Nothing of the address (its fragment holds the link's token) goes to other sites. -->
+  <meta name="referrer" content="no-referrer" />
+  <meta name="robots" content="noindex" />
+  <title>Tornade</title>
+  <meta name="color-scheme" content="light dark" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <script src="i18n.js?v=e8fece7704"></script>
+  <script type="module" src="doc.js?v=e8fece7704"></script>
+  <style id="doc-shell-style">
+    :root {
+      color-scheme: light dark;
+      --h: 255;
+      --bg: light-dark(oklch(0.985 0.004 var(--h)), oklch(0.185 0.008 var(--h)));
+      --fg: light-dark(oklch(0.24 0.012 var(--h)), oklch(0.92 0.006 var(--h)));
+      --muted: light-dark(oklch(0.50 0.012 var(--h)), oklch(0.70 0.010 var(--h)));
+      --accent: light-dark(oklch(0.52 0.13 var(--h)), oklch(0.72 0.12 var(--h)));
+    }
+    html, body { margin: 0; height: 100%; background: var(--bg); color: var(--fg); font: 0.9375rem/1.5 system-ui, sans-serif; }
+    #doc-shell { position: fixed; inset: 0; display: grid; place-items: center; padding: 0 24px; text-align: center; }
+    #doc-shell .mark { width: 72px; aspect-ratio: 420 / 364; margin: 0 auto 20px; background: var(--accent); mask: url("tornado-lg.webp") center / contain no-repeat; -webkit-mask: url("tornado-lg.webp") center / contain no-repeat; }
+    #doc-shell[data-state="error"] .mark { background: var(--muted); mask-image: url("tornado-lg-still.svg"); -webkit-mask-image: url("tornado-lg-still.svg"); }
+    #doc-shell h1 { font-size: 1.3125rem; margin: 0 0 8px; }
+    #doc-shell p { margin: 0; color: var(--muted); max-width: 30rem; }
+    /* Fallback when the viewer can't load: the raw file, full page. */
+    .doc-raw { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; }
+    pre.doc-raw { margin: 0; padding: 16px; overflow: auto; white-space: pre-wrap; font: 0.8125rem/1.55 ui-monospace, Menlo, monospace; box-sizing: border-box; }
+    img.doc-raw { object-fit: contain; }
+  </style>
+</head>
+<body>
+  <div id="doc-shell" data-state="loading" role="status" aria-live="polite">
+    <div>
+      <div class="mark" aria-hidden="true"></div>
+      <h1 id="doc-title"></h1>
+      <p id="doc-body"></p>
+    </div>
+  </div>
+</body>
+</html>

@@ -26,6 +26,7 @@
     /target=iroh_webrtc_transport::browser_runtime::stream /, // one per stream open/close
     /relay\.n0\.iroh\.link\.\/ping failed .*AbortError/, // relay probes cancelled on purpose
     /outside a reactive tracking context/, // Leptos dev warning
+    /\[bridge\] POST \/api\/pwa\/device-log /, // the upload itself: would feed itself forever
   ];
   const push = (level, args) => {
     const msg = args.map(fmt).join(' ').slice(0, 4000);
