@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "releases": [
+    {
+      "version": "0.3.2",
+      "date": "2026-12-21",
+      "notes": "### Highlights\n\n- **Rebindable keyboard shortcuts**: every shortcut now lives in Settings > Shortcuts, where it can be changed. Keys match the physical key, so a binding works the same on QWERTY and AZERTY. Many new shortcuts: tools, console, discussion switching, Cmd+W, settings, closed discussions, your latest message, side-by-side panes, changelog fixups.\n- **Share an artifact through a public link**: a file of a workspace opens in anyone's browser, with a link valid 1 day, 7 days or forever. It is served live from your Tornade, nothing else of the instance is exposed. Links are listed and revoked in Settings > Sharing.\n- **Heads-up, Alt+Cmd+Shift+[ / ] no longer switch discussions**: use the main bindings, or set your own in Settings > Shortcuts. Alt+Cmd+Shift+T now also opens the closed discussions.\n\n### Features\n\n- **shortcuts** rebindable in Settings > Shortcuts, matched on the physical key, new shortcuts for tools, console, discussions, Cmd+W, settings, closed discussions, latest message, side-by-side panes and changelog fixups\n- **share** public link to a file of a workspace, from an artifact's Copy menu or the file viewer, listed and revoked in Settings > Sharing\n- **settings** search field in the nav, also filters the shortcuts panel\n- **sidebar** create a new empty repository in the browsed folder\n- **scheduled** move a task to another Space\n- **notes** note being written kept across reloads\n- **terminal** console focused when it opens\n\n### Fixes\n\n- **agents** permission cards closed when the agent stopped waiting on them\n- **desktop** drag and drop in the sidebar works again\n- **sidebar** tells which Space already holds a repository and offers to move it\n- **files** HTML previews show in the installed mobile app\n- **composer** mention layer stays under the field when a banner appears\n- **notes** last line of a long note stays above the action bar\n- **chat** hand-over draft ends with a space so its path is recognized, Implement button readable on hover, row actions no longer cover artifact names\n- **pwa** build finds wasm-bindgen and wasm-opt in Trunk's cache",
+      "artifacts": {
+        "macos-aarch64": {
+          "url": "https://github.com/fcamblor/homebrew-tap/releases/download/tornade-v0.3.2/Tornade_v0.3.2_macos-arm64.app.zip",
+          "sha256": "eba6b6e915f6df391ef2c0c73ac2dc115904fbb95dbf51591a505b121e402cfd",
+          "size": 41492620
+        }
+      }
+    }
+  ]
+}
